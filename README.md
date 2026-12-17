@@ -58,7 +58,3 @@ access) and `model/time_embeddings.py` (NumPy and PyTorch).
 
 The authors gratefully acknowledge the financial support provided by the National Agency for Research and
 Development (ANID), Chile, through FONDECYT Regular Project No. 1261077.
-
-## How to cite
-
-See `CITATION.cff`. A DOI will be added with the first release.
