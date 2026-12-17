@@ -1,8 +1,8 @@
-# The real cost of open-weight language models for universities: data and code
+# Affordable but idle: data and code
 
-Data, cost model, simulation and figure programs of the article *The real cost of open-weight language models
-for universities: Keeping the hardware busy is harder than paying for it* (submitted to *Education and
-Information Technologies*).
+Data, cost model, simulation and figure programs of the article *Affordable but idle: The cost per student of
+running open-weight language models on university hardware* (submitted to *Education and Information
+Technologies*).
 
 ## Contents
 
@@ -53,6 +53,11 @@ access) and `model/time_embeddings.py` (NumPy and PyTorch).
   - `data/nrp_hourly.csv`: hourly figures per model from the public status page of the National Research Platform.
   - `review/raw/`: metadata from OpenAlex (CC0) and arXiv (CC0).
 - Every figure in `data/cost_inputs.csv` and `data/cases.csv` gives its source and the date on which it was read.
+
+## Funding
+
+The authors gratefully acknowledge the financial support provided by the National Agency for Research and
+Development (ANID), Chile, through FONDECYT Regular Project No. 1261077.
 
 ## How to cite
 
