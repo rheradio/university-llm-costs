@@ -163,5 +163,18 @@ class Model(unittest.TestCase):
         self.assertEqual(cm.share_cheaper("api-sol", "api-luna", free, "course", 30_000), 0)
 
 
+class Estimate(unittest.TestCase):
+    def test_estimate_for_one_university(self):
+        import contextlib, io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cm.estimate(30000, "course")
+        text = out.getvalue()
+        self.assertIn("30,000 enrolled students", text)
+        own = cm.yearly_cost("medium-h100", V, "course", 30000)
+        self.assertIn(cm.euros(own), text)          # the same cost as Table 9 of the article
+        self.assertIn("at no size up to 500,000 students", text)
+
+
 if __name__ == "__main__":
     unittest.main()

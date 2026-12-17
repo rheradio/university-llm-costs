@@ -5,10 +5,16 @@ Every input comes from data/cost_inputs.csv, with a low, central and high value 
 Results are in euros without VAT. Run it to print the result tables in Markdown:
 
     python3 model/cost_model.py
+
+or to estimate the costs of one university, with the central values of data/cost_inputs.csv
+(replace them with your own figures to adapt the estimate):
+
+    python3 model/cost_model.py estimate 45000 tutor     # students; use: light, course, tutor, textbook or coding
 """
 import csv
 import math
 import random
+import sys
 from collections import namedtuple
 from pathlib import Path
 
@@ -399,5 +405,34 @@ def main():
            "Share of full speed in use, 4 H100"], rows)
 
 
+def estimate(students, use="course"):
+    """What each option costs one university, how many GPUs it would buy and how busy they would be."""
+    if use not in USES:
+        raise SystemExit(f"Unknown use '{use}'. Choose one of: {', '.join(USES)}")
+    v = central(load_inputs())
+    print(f"## {students:,} enrolled students, {USES[use].lower()}, central values of data/cost_inputs.csv\n")
+    rows = []
+    for o in (*SETUPS, "shared", *APIS, "licence"):
+        cost = yearly_cost(o, v, use, students)
+        row = [label(o), euros(cost), euros(cost / students)]
+        if o in SETUPS:
+            s = SETUPS[o]
+            g = gpus_needed(v, s, use, students)
+            row += [str(g), f"{100 * share_used(v, s, use, students):.1f}%", f"{100 * most_used(v, s, g):.1f}%"]
+        else:
+            row += ["", "", ""]
+        rows.append(row)
+    table(["Option", "EUR per year", "EUR per student", "GPUs to buy", "Share of full speed in use", "Most that students can use"], rows)
+    for own in ("own-medium", "own-large"):
+        other = SAME_MODEL_AS_A_SERVICE[own]
+        b = break_even(own, other, v, use)
+        print(f"- {CHEAPEST[own][0]} is cheaper than the same model from a provider "
+              + (f"from {b:,} students." if b else "at no size up to 500,000 students."))
+    print()
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["estimate"]:
+        estimate(int(sys.argv[2].replace(",", "")), sys.argv[3] if len(sys.argv) > 3 else "course")
+    else:
+        main()

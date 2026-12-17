@@ -10,7 +10,7 @@ Technologies*).
 |---|---|
 | `data/` | Inputs of the cost model with their sources (`cost_inputs.csv`), the 32 university services (`cases.csv`), server contracts, speed curves, the chat log that the simulation replays, operating data of two services, tokens per page |
 | `model/` | The cost model (`cost_model.py`), the simulation of the busiest week (`simulate_load.py`) and their tests |
-| `review/` | The review of university services: query scripts, merge, screening decisions (`records.csv`), PRISMA counts and diagram |
+| `review/` | The review of university services: query scripts, the records that each database returned (`raw/`), merge, screening decisions (`records.csv`), PRISMA counts and diagram |
 | `manuscript/figures/` | Programs and data of the six figures |
 | `queries.txt` | The search query for each database, the screening criteria and the history of the search |
 
@@ -28,13 +28,29 @@ cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 3
 pdflatex Fig1.tex                       # Figure 1; Figure 2 comes from review/ (see review/README.md)
 ```
 
+## Estimate the costs of your own university
+
+```
+python3 model/cost_model.py estimate 45000 tutor   # enrolled students; use: light, course, tutor, textbook or coding
+```
+
+It prints what each option would cost per year and per student, the GPUs to buy, how busy they would be, and from
+how many students own hardware would cost less than the same model from a provider. It uses the central values of
+`data/cost_inputs.csv`. To adapt the estimate, change the column `central` there: for example the price per GPU, the
+yearly cost of one person, the price of electricity, the share of active students or the tokens per student. Each
+row gives the source of its value.
+
+## Other scripts
+
 Two helper scripts need more software: `model/tokens_per_page.py` (tiktoken, a LaTeX installation and internet
 access) and `model/time_embeddings.py` (NumPy and PyTorch).
 
 ## What is not included
 
-- The full texts of the reviewed documents (copyright) and the exports of Scopus and Web of Science (licence).
-  The query in `queries.txt` reproduces them; `review/README.md` explains how to rebuild the merged records.
+- The full texts of the reviewed documents (copyright), and the abstracts, keywords and authors of the records of
+  Scopus and Web of Science (licence). `review/raw/scopus.csv` and `review/raw/wos.csv` list those records with
+  their identifiers, titles and sources; the query in `queries.txt` reproduces the full exports, and
+  `review/README.md` explains how to rebuild the merged records.
 - `review/merged.json`, because it contains abstracts from Scopus and Web of Science. `review/records.csv`
   lists every record with the stage it reached, without abstracts.
 
@@ -51,7 +67,8 @@ access) and `model/time_embeddings.py` (NumPy and PyTorch).
     See www.mlcommons.org for more information.
   - `data/server_contracts.csv`: contract award notices of Tenders Electronic Daily (European Union).
   - `data/nrp_hourly.csv`: hourly figures per model from the public status page of the National Research Platform.
-  - `review/raw/`: metadata from OpenAlex (CC0) and arXiv (CC0).
+  - `review/raw/`: metadata from OpenAlex (CC0) and arXiv (CC0), and lists of the records that Scopus (Elsevier) and
+    Web of Science (Clarivate) returned, limited to identifiers, titles, years, sources and document types.
 - Every figure in `data/cost_inputs.csv` and `data/cases.csv` gives its source and the date on which it was read.
 
 ## Funding

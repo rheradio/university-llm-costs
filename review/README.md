@@ -22,5 +22,8 @@ after a hyphen ("on-prem*", "self-host*"); the final run writes those forms out 
 Full texts: 36 reports were sought. Nine could not be downloaded; the authors obtained eight of them through
 their library, and one (Zell and Ragg 2026, University of Bonn) remains "not retrieved". Decisions are in `review_prisma.py`.
 
-Not in the public repository: the Scopus and Web of Science exports (licence) and `merged.json`, which contains
-some of their abstracts. To rebuild them, export the query of `../queries.txt` from both databases and run steps 2 and 3.
+`raw/scopus.csv` and `raw/wos.csv` list the 199 and 85 records that Scopus and Web of Science returned, with their
+identifier, DOI, title, year, source and type; `python export_lists.py ../related_work raw` writes them from the exports.
+They leave out abstracts, keywords and authors, which the licences of both databases do not let us share. For the same
+reason, the exports themselves and `merged.json`, which contains some of those abstracts, are not in the public
+repository. To rebuild them, export the query of `../queries.txt` from both databases and run steps 2 and 3.
