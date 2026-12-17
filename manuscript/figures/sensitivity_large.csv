@@ -1,0 +1,7 @@
+row,label,middle,low,high
+6,Active students (7% to 90%),7.3391,3.2618,30.172
+5,Peak factor (4.7 to 11),7.3391,6.5236,13.863
+4,Real speed (30% to 100% of benchmark),7.3391,11.416,4.0773
+3,Price per GPU (€39 to 70 thousand),7.3391,6.6484,10.094
+2,Years of use (3 to 5),7.3391,9.0138,6.3342
+1,GPUs per person (12 to 40),7.3391,8.6607,6.6254

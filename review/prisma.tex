@@ -1,0 +1,37 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{pblue}{HTML}{4477AA}
+\begin{document}
+\begin{tikzpicture}[font=\fontsize{7.5}{8.6}\selectfont, node distance=2.5mm and 5mm,
+  box/.style={draw=pblue, line width=0.6pt, align=left, inner sep=2.5pt, text width=#1},
+  box/.default=50mm,
+  arr/.style={-{Latex[length=2mm]}, line width=0.6pt, draw=pblue},
+  phase/.style={fill=pblue, text=white, font=\fontsize{7.5}{8.6}\selectfont\bfseries, minimum height=4.5mm, inner sep=1pt, rotate=90}]
+% databases
+\node[box, minimum height=14mm] (id) {\textbf{Records found in databases (n = 886)}\\OpenAlex 492, arXiv 110, Scopus 199,\\Web of Science 85};
+\node[box=52mm, minimum height=14mm, right=of id] (rm) {\textbf{Removed before screening}\\Duplicates (n = 253)\\Not documents: data sets, software,\\proceedings front matter (n = 68)};
+\node[box, minimum height=9mm, below=of id] (sc) {\textbf{Records screened}, title and abstract\\(n = 565)};
+\node[box=52mm, minimum height=9mm, right=of sc] (exs) {\textbf{Excluded} (n = 529): not higher education, prototype, tool for one course or task, no service or cost estimate};
+\node[box, below=of sc] (so) {\textbf{Reports sought in full} (n = 36)};
+\node[box=52mm, right=of so] (nr) {\textbf{Not retrieved} (n = 1)};
+\node[box, minimum height=9mm, below=of so] (as) {\textbf{Reports assessed in full} (n = 35)};
+\node[box=52mm, minimum height=9mm, right=of as] (exf) {\textbf{Excluded} (n = 6): prototype (4), no figures on hardware, cost or use (1), does not say how its models run (1)};
+% other methods
+\node[box=40mm, minimum height=14mm, right=6mm of rm] (ot) {\textbf{Documents from websites,}\\\textbf{organisations and references}\\(n = 17)};
+\node[box=40mm, below=of ot.south, anchor=north] (ota) {\textbf{Met the criteria} (n = 17)\\Only documents that met them\\were recorded};
+% included
+\path let \p1=(id.west), \p2=(ot.east) in node[box=\x2-\x1-2*2.5pt-0.6pt, minimum height=9mm, below=4mm of as.south west, anchor=north west] (inc) {\textbf{Included: 32 services and 7 cost studies, in 46 documents}\\From databases: 19 services (23 reports) and 6 cost studies. From other methods: 13 more services and the GWDG plan};
+\path let \p1=(id.west), \p2=(ot.east) in node[box=\x2-\x1-2*2.5pt-0.6pt, below=2.5mm of inc.south west, anchor=north west] (crit) {\textbf{Criteria.} Published from 2023. A service that gives students or staff of a university, a group of universities or a research network access to language models, is in use, says how its models run and gives a figure on hardware, cost or use; or a study that estimates what language models cost a university. Screening by one reviewer.};
+\draw[arr] (id) -- (rm); \draw[arr] (id) -- (sc); \draw[arr] (sc) -- (exs); \draw[arr] (sc) -- (so);
+\draw[arr] (so) -- (nr); \draw[arr] (so) -- (as); \draw[arr] (as) -- (exf); \draw[arr] (as) -- (inc.north -| as);
+\draw[arr] (ot) -- (ota); \draw[arr] (ota.south) -- (inc.north -| ota.south);
+% phases
+\path (id.north west) ++(-3.5mm,0) coordinate (p0);
+\path let \p1=(id.north), \p2=(id.south) in node[phase, minimum width=\y1-\y2] at ($(id.west)+(-4.5mm,0)$) {Identification};
+\path let \p1=(sc.north), \p2=(as.south) in node[phase, minimum width=\y1-\y2] at ($(sc.north west)!0.5!(as.south west)+(-4.5mm,0)$) {Screening};
+\path let \p1=(inc.north), \p2=(inc.south) in node[phase, minimum width=\y1-\y2] at ($(inc.west)+(-4.5mm,0)$) {Included};
+\end{tikzpicture}
+\end{document}

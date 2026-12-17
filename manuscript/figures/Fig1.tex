@@ -1,0 +1,51 @@
+% Fig. 1: the conclusion of the study, for a university of 30,000 students with a course assistant.
+% Central values: Sections 4.4 (own server EUR 140,000 a year; provider EUR 50,100, of which EUR 1,576 for the tokens),
+% 4.5 (61%) and 4.3 (at most 7.4% of full speed with four H100 and one spare copy, however many students).
+% The panels and the legend follow the order of the text in the introduction: a cost, b use (61%, then 7.4%).
+% Panel b shows the most that students can use, so that the idle share is not read as a server that is too large.
+% Text at 6.9 pt, the size of the footnotes of the article (Helvetica scaled 0.92 at 7.5 pt). Include at natural size.
+% Build: pdflatex Fig1.tex
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{pblue}{HTML}{4477AA}
+\definecolor{pred}{HTML}{EE6677}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\fontsize{7.5}{9}\selectfont]
+% ---------------------------------------------------------------- a: cost in a year
+\def\ay{40}   % baseline of the title of panel a
+\def\s{0.45}  % millimetres per thousand euros
+\node[anchor=base west] at (-1,\ay) {a\quad Cost in a year};
+\node[anchor=east] at (25,\ay-4.3) {Own server};
+\fill[pblue] (26,\ay-5.6) rectangle ({26+140*\s},\ay-3);
+\node[anchor=west] at ({26+140*\s+1},\ay-4.3) {\texteuro 140,000};
+\node[anchor=east] at (25,\ay-8.6) {Provider, same model};
+\fill[pred] (26,\ay-9.9) rectangle ({26+50*\s},\ay-7.3);
+\node[anchor=west] at ({26+50*\s+1},\ay-8.6) {\texteuro 50,000, of which \texteuro 1,600 for the questions};
+% ---------------------------------------------------------------- b: what the server could process in a year
+\def\p{2.5}   % distance between squares
+\def\w{2.1}   % side of a square
+\def\top{22}  % top of the grid
+\node[anchor=base west] at (-1, \top+3) {b\quad What the server could process in a year};
+\foreach \k in {0,...,99} {
+  \pgfmathsetmacro{\cx}{mod(\k,10)*\p}
+  \pgfmathsetmacro{\cy}{\top-floor(\k/10)*\p}
+  \draw[pblue, line width=0.3pt] (\cx,\cy) rectangle ++(\w,-\w);
+}
+\draw[pred, line width=0.8pt]                                                 % 61%: needed to cost as little as the provider
+  (-1.1,\top+1.1) -- ({9*\p+\w+1.1},\top+1.1) -- ({9*\p+\w+1.1},{\top-5*\p-\w-0.2})
+  -- ({\w+0.2},{\top-5*\p-\w-0.2}) -- ({\w+0.2},{\top-6*\p-\w-1.1}) -- (-1.1,{\top-6*\p-\w-1.1}) -- cycle;
+\foreach \k in {0,...,6} {\fill[pblue] ({\k*\p},\top) rectangle ++(\w,-\w);}  % 7.4%: the most that students can use
+\fill[pblue] (7*\p,\top) rectangle ++(0.4*\w,-\w);
+% legend, in the order of the text
+\def\lx{30}
+\draw[pred, line width=0.8pt] (\lx-0.3,\top-0.1) rectangle ++(\w+0.6,-\w-0.6);
+\node[anchor=west] at (\lx+3.5,\top-1.4) {Needed to cost as little as the provider: 61\%};
+\fill[pblue] (\lx,\top-4.4) rectangle ++(\w,-\w);
+\node[anchor=west] at (\lx+3.5,\top-5.5) {The most that students can use, however many there are: 7.4\%};
+\draw[pblue, line width=0.3pt] (\lx,\top-8.5) rectangle ++(\w,-\w);
+\node[anchor=west] at (\lx+3.5,\top-9.6) {Idle: spare copy, quiet hours and holidays};
+\end{tikzpicture}
+\end{document}

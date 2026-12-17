@@ -1,0 +1,182 @@
+LITERATURE SEARCH: ONE QUERY IN FOUR DATABASES
+Article: "The real cost of open-weight language models for universities"
+
+
+1. WHAT WAS DONE
+================
+
+One query, run on 17 December 2026 in OpenAlex, arXiv, Scopus and Web of Science.
+  - Documents published from 2023 (2027 included, for articles already online).
+  - Fields: titles and abstracts; in Scopus and Web of Science also keywords
+    (TITLE-ABS-KEY and TS).
+  - ALL results of every database were read (no limit by relevance or date).
+  - OpenAlex and arXiv do not accept the wildcard *, so there the forms of each word
+    are written out. They also reduce words to their stems, so "university" also finds
+    "universal" or "universe"; screening removed those records.
+
+The query asks for language models in higher education, together with own hosting,
+cost, open models or sovereignty:
+
+  ("language model*" OR LLM* OR "generative AI" OR GenAI)
+  AND (universit* OR campus OR "higher education")
+  AND ("on-prem*" OR "self-host*" OR "locally hosted" OR "locally deployed" OR "local deployment"
+       OR "local LLM*" OR "university-hosted" OR "in-house"
+       OR "total cost of ownership" OR "cost analysis" OR "cost model*" OR "cost management"
+       OR "cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison"
+       OR "economic analysis" OR "deployment cost*" OR "infrastructure cost*"
+       OR (("open-weight" OR "open-source") AND (infrastructure OR GPU* OR deployment))
+       OR "sovereign AI" OR "AI sovereignty" OR "digital sovereignty")
+
+Check before the final run: the query had to find the articles on university services
+that were already known. It missed two (Purdue: "On-Prem GenAI"; South Carolina:
+"university-hosted"), so the words GenAI, on-prem, university-hosted, locally deployed,
+local LLM and in-house were added.
+
+Records found (17 December 2026):
+  OpenAlex ............ 492
+  arXiv ............... 110
+  Web of Science ...... 85 (Core Collection, 17 December 2026)
+  Scopus .............. 199 (17 December 2026, with the line in section 2)
+  In all .............. 886 records; 633 after removing duplicates.
+
+Note on Scopus: a first run (175 records) used "on-prem*" and "self-host*", and Scopus
+matched no record through them, because it does not expand a wildcard after a hyphen
+inside quotes. It lost records that the preliminary queries had found, such as Andarax
+(Barcelona). Web of Science did expand them (11 of its records match only through these
+words). The final Scopus run writes the forms out; 24 of its 199 records match only
+through them.
+
+
+2. THE QUERY IN EACH DATABASE (each on one line, to copy and paste)
+===================================================================
+
+--- Scopus > Advanced document search
+    (on-prem* and self-host* written out, because Scopus ignores them)
+TITLE-ABS-KEY(("language model*" OR LLM* OR "generative AI" OR GenAI) AND (universit* OR campus OR "higher education") AND ("on-prem" OR "on-premise" OR "on-premises" OR "self-hosted" OR "self-hosting" OR "locally hosted" OR "locally deployed" OR "local deployment" OR "local LLM*" OR "university-hosted" OR "in-house" OR "total cost of ownership" OR "cost analysis" OR "cost model*" OR "cost management" OR "cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment cost*" OR "infrastructure cost*" OR (("open-weight" OR "open-source") AND (infrastructure OR GPU* OR deployment)) OR "sovereign AI" OR "AI sovereignty" OR "digital sovereignty")) AND PUBYEAR > 2022
+
+--- Web of Science Core Collection > Advanced Search
+    (choose "Web of Science Core Collection", not "All Databases")
+TS=(("language model*" OR LLM* OR "generative AI" OR GenAI) AND (universit* OR campus OR "higher education") AND ("on-prem*" OR "self-host*" OR "locally hosted" OR "locally deployed" OR "local deployment" OR "local LLM*" OR "university-hosted" OR "in-house" OR "total cost of ownership" OR "cost analysis" OR "cost model*" OR "cost management" OR "cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment cost*" OR "infrastructure cost*" OR (("open-weight" OR "open-source") AND (infrastructure OR GPU* OR deployment)) OR "sovereign AI" OR "AI sovereignty" OR "digital sovereignty")) AND PY=(2023-2027)
+
+--- OpenAlex (API filter title_and_abstract.search, plus from_publication_date:2023-01-01)
+("language model" OR "language models" OR LLM OR LLMs OR "generative AI" OR GenAI) AND (university OR universities OR campus OR "higher education") AND ("on-prem" OR "on-premise" OR "on-premises" OR "self-hosted" OR "self-hosting" OR "locally hosted" OR "locally deployed" OR "local deployment" OR "local LLM" OR "local LLMs" OR "university-hosted" OR "in-house" OR "total cost of ownership" OR "cost analysis" OR "cost model" OR "cost models" OR "cost management" OR "cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment cost" OR "deployment costs" OR "infrastructure cost" OR "infrastructure costs" OR (("open-weight" OR "open-source") AND (infrastructure OR GPU OR GPUs OR deployment)) OR "sovereign AI" OR "AI sovereignty" OR "digital sovereignty")
+
+--- arXiv (API search_query; ti = title, abs = abstract)
+(((ti:"language model" OR abs:"language model") OR (ti:"language models" OR abs:"language models") OR (ti:LLM OR abs:LLM) OR (ti:LLMs OR abs:LLMs) OR (ti:"generative AI" OR abs:"generative AI") OR (ti:GenAI OR abs:GenAI)) AND ((ti:university OR abs:university) OR (ti:universities OR abs:universities) OR (ti:campus OR abs:campus) OR (ti:"higher education" OR abs:"higher education")) AND ((ti:"on-prem" OR abs:"on-prem") OR (ti:"on-premise" OR abs:"on-premise") OR (ti:"on-premises" OR abs:"on-premises") OR (ti:"self-hosted" OR abs:"self-hosted") OR (ti:"self-hosting" OR abs:"self-hosting") OR (ti:"locally hosted" OR abs:"locally hosted") OR (ti:"locally deployed" OR abs:"locally deployed") OR (ti:"local deployment" OR abs:"local deployment") OR (ti:"local LLM" OR abs:"local LLM") OR (ti:"local LLMs" OR abs:"local LLMs") OR (ti:"university-hosted" OR abs:"university-hosted") OR (ti:"in-house" OR abs:"in-house") OR (ti:"total cost of ownership" OR abs:"total cost of ownership") OR (ti:"cost analysis" OR abs:"cost analysis") OR (ti:"cost model" OR abs:"cost model") OR (ti:"cost models" OR abs:"cost models") OR (ti:"cost management" OR abs:"cost management") OR (ti:"cost-benefit" OR abs:"cost-benefit") OR (ti:"break-even" OR abs:"break-even") OR (ti:"cost per student" OR abs:"cost per student") OR (ti:"per student per" OR abs:"per student per") OR (ti:"cost comparison" OR abs:"cost comparison") OR (ti:"economic analysis" OR abs:"economic analysis") OR (ti:"deployment cost" OR abs:"deployment cost") OR (ti:"deployment costs" OR abs:"deployment costs") OR (ti:"infrastructure cost" OR abs:"infrastructure cost") OR (ti:"infrastructure costs" OR abs:"infrastructure costs") OR (((ti:"open-weight" OR abs:"open-weight") OR (ti:"open-source" OR abs:"open-source")) AND ((ti:infrastructure OR abs:infrastructure) OR (ti:GPU OR abs:GPU) OR (ti:GPUs OR abs:GPUs) OR (ti:deployment OR abs:deployment))) OR (ti:"sovereign AI" OR abs:"sovereign AI") OR (ti:"AI sovereignty" OR abs:"AI sovereignty") OR (ti:"digital sovereignty" OR abs:"digital sovereignty"))) AND submittedDate:[202301010000 TO 202612312359]
+
+
+3. HOW TO EXPORT SCOPUS AND WEB OF SCIENCE
+==========================================
+
+Scopus: select all results > Export > Plain text (.txt), with "Citation information"
+and "Abstract & keywords". Save as related_work/scopus_single.txt
+Web of Science: Export > Plain text file > Records from 1 to <all> > "Full Record".
+Save as related_work/wos_single.txt
+Write down how many records each database returns: the article reports these numbers.
+
+
+4. SCREENING
+============
+
+One reviewer read every title and abstract, and then the full texts of the documents that
+could meet the criteria. Included, if published from 2023:
+  (a) a service that gives students or staff of a university, a group of universities or a
+      research network access to language models; it must be in use, and the document must
+      say how its models are run and give at least one figure on hardware, cost or use;
+  (b) a study that estimates what language models cost a university.
+Excluded: other sectors (health care, companies, schools, governments), prototypes tested
+only in a study (a beta used by real users counts as in use), tools for one course or one
+task, reviews and opinion pieces without data of their own, documents that do not say how
+the models are run, and documents with no figure on hardware, cost or use.
+The decision on every record is in review/records.csv. A second reviewer should check at
+least a sample.
+
+Other methods: web searches in English, German, French, Spanish and Dutch, and the
+references of the documents included. Only the documents that met the criteria were
+recorded.
+
+
+5. PRELIMINARY SEARCH (16-17 December 2026), NOW REPLACED BY THE SINGLE QUERY
+============================================================================
+
+Nine queries, run first in OpenAlex (first 50 results of queries 1-4, all of 5-6) and arXiv
+(60 most recent of queries 7-9), and then in Scopus and Web of Science (all databases).
+Records exported from Scopus and Web of Science, per query:
+  query     1   2   3   4   5   6   7   8   9   total   different
+  Scopus   50  11  10  13  32  11  24   7   7    165     118
+  WoS      26   5   6   4  12   9  19   8   5     94      65
+These searches are not part of the review; they are kept here as a record.
+
+Each query is on a single line, so it can be copied and pasted as it is.
+
+--- Query 1 (OpenAlex, batch 1): university services hosted on own servers
+As run:
+("large language model" OR LLM OR "generative AI") AND (university OR campus OR "higher education") AND ("self-hosted" OR "on-premise" OR "on-premises" OR "locally hosted")
+WoS:
+TS=(("large language model" OR LLM OR "generative AI") AND (university OR campus OR "higher education") AND ("self-hosted" OR "on-premise" OR "on-premises" OR "locally hosted")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("large language model" OR LLM OR "generative AI") AND (university OR campus OR "higher education") AND ("self-hosted" OR "on-premise" OR "on-premises" OR "locally hosted")) AND PUBYEAR > 2022
+
+--- Query 2 (OpenAlex, batch 1): cost analyses
+As run:
+("large language model" OR LLM OR "generative AI") AND (university OR "higher education") AND ("total cost of ownership" OR "cost analysis" OR "cost model" OR "cost management")
+WoS:
+TS=(("large language model" OR LLM OR "generative AI") AND (university OR "higher education") AND ("total cost of ownership" OR "cost analysis" OR "cost model" OR "cost management")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("large language model" OR LLM OR "generative AI") AND (university OR "higher education") AND ("total cost of ownership" OR "cost analysis" OR "cost model" OR "cost management")) AND PUBYEAR > 2022
+
+--- Query 3 (OpenAlex, batch 1): open-weight models and infrastructure
+As run:
+("open-weight" OR "open-source LLM" OR "open large language models") AND (university OR "higher education") AND (infrastructure OR GPU OR deployment)
+WoS:
+TS=(("open-weight" OR "open-source LLM" OR "open large language models") AND (university OR "higher education") AND (infrastructure OR GPU OR deployment)) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("open-weight" OR "open-source LLM" OR "open large language models") AND (university OR "higher education") AND (infrastructure OR GPU OR deployment)) AND PUBYEAR > 2022
+
+--- Query 4 (OpenAlex, batch 1): sovereignty
+As run:
+("sovereign AI" OR "AI sovereignty" OR "digital sovereignty") AND (university OR "higher education") AND ("language model" OR LLM)
+WoS:
+TS=(("sovereign AI" OR "AI sovereignty" OR "digital sovereignty") AND (university OR "higher education") AND ("language model" OR LLM)) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("sovereign AI" OR "AI sovereignty" OR "digital sovereignty") AND (university OR "higher education") AND ("language model" OR LLM)) AND PUBYEAR > 2022
+
+--- Query 5 (OpenAlex, batch 2): economic comparisons
+As run:
+("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment costs" OR "infrastructure costs")
+WoS:
+TS=(("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment costs" OR "infrastructure costs")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("cost-benefit" OR "break-even" OR "cost per student" OR "per student per" OR "cost comparison" OR "economic analysis" OR "deployment costs" OR "infrastructure costs")) AND PUBYEAR > 2022
+
+--- Query 6 (OpenAlex, batch 2): own hosting and cost
+As run:
+("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("on-premise" OR "on-premises" OR "self-hosted" OR "self-hosting" OR "local deployment") AND (cost OR costs OR economic OR budget)
+WoS:
+TS=(("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("on-premise" OR "on-premises" OR "self-hosted" OR "self-hosting" OR "local deployment") AND (cost OR costs OR economic OR budget)) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("large language model" OR "large language models" OR LLM OR LLMs OR "generative AI") AND (university OR universities OR campus OR "higher education") AND ("on-premise" OR "on-premises" OR "self-hosted" OR "self-hosting" OR "local deployment") AND (cost OR costs OR economic OR budget)) AND PUBYEAR > 2022
+
+--- Query 7 (arXiv, batch 1): university services hosted on own servers
+As run:
+abs:university AND (abs:"self-hosted" OR abs:"on-premise" OR abs:"on-premises") AND (abs:"language model" OR abs:"language models" OR abs:"generative AI")
+WoS:
+TS=(university AND ("self-hosted" OR "on-premise" OR "on-premises") AND ("language model" OR "language models" OR "generative AI")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(university AND ("self-hosted" OR "on-premise" OR "on-premises") AND ("language model" OR "language models" OR "generative AI")) AND PUBYEAR > 2022
+
+--- Query 8 (arXiv, batch 1): open models and campus infrastructure
+As run:
+(abs:"higher education" OR abs:campus) AND (abs:"open-weight" OR abs:"open-source") AND (abs:infrastructure OR abs:GPU) AND (abs:LLM OR abs:"language models")
+WoS:
+TS=(("higher education" OR campus) AND ("open-weight" OR "open-source") AND (infrastructure OR GPU) AND (LLM OR "language models")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("higher education" OR campus) AND ("open-weight" OR "open-source") AND (infrastructure OR GPU) AND (LLM OR "language models")) AND PUBYEAR > 2022
+
+--- Query 9 (arXiv, batch 1): break-even of own hosting
+As run:
+(abs:"total cost of ownership" OR abs:"cost-benefit" OR abs:"break-even") AND (abs:LLM OR abs:"language models") AND (abs:"on-premise" OR abs:"self-hosted" OR abs:"on-premises" OR abs:"self-hosting")
+WoS:
+TS=(("total cost of ownership" OR "cost-benefit" OR "break-even") AND (LLM OR "language models") AND ("on-premise" OR "self-hosted" OR "on-premises" OR "self-hosting")) AND PY=(2023-2026)
+Scopus:
+TITLE-ABS-KEY(("total cost of ownership" OR "cost-benefit" OR "break-even") AND (LLM OR "language models") AND ("on-premise" OR "self-hosted" OR "on-premises" OR "self-hosting")) AND PUBYEAR > 2022

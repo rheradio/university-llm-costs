@@ -1,0 +1,90 @@
+url,used_in
+https://gwdg.de/pdf/ChatAI/ChatAI_2026-09-30_slides_martin.pdf,cases.csv cost_inputs.csv references.bib
+https://gwdg.de/pdf/ChatAI/ChatAI_2026-05-27_slides_ali.pdf,cases.csv references.bib
+https://videos.esup-portail.org/media/files/2ddad79004640bcc09e195e42903a89bb6348c82919f3fc956ae199f81bac8e3/2026-16_ilaas_cooperer_pour_une_infrastructure_d-ia_generative_dediee_a_l-esr.pdf,cases.csv references.bib
+https://osd-uga-2025.sciencesconf.org/data/2025.11.26.OSDaysRAGaRenn_ILaaS.pdf,cases.csv references.bib
+https://hpc.fau.de/2026/10/25/almost-500-api-key-for-llms-as-a-service-at-nhrfau-issued/,cases.csv references.bib
+https://hpc.fau.de/2026/06/22/6-months-of-llms-as-a-service/,cases.csv references.bib
+https://mediapool.hm.edu/media/dachmarke/dm_lokal/innovative_lehre/bauwerk_/2026-07-06_BayernKI_HS-Munchen.pdf,cases.csv
+https://nrp.ai/llm-status,cases.csv references.bib
+https://par.nsf.gov/servlets/purl/10639609,cases.csv
+https://news.ufl.edu/2026/07/ai-year-in-review/,cases.csv references.bib
+https://www.upv.es/entidades/vtd/2025/06/18/poligpt-la-inteligencia-artificial-de-la-upv/,cases.csv references.bib
+https://registryservices.ed.ac.uk/sites/default/files/2026-07/Democratising%20Innovation%3A%20How%20equitable%20access%20to%20GenAI%20fosters%20belonging%20and%20empowers%20the%20Student%20Voice.pdf,cases.csv
+https://elm.edina.ac.uk,cases.csv
+https://www.land.nrw/pressemitteilung/nordrhein-westfalen-plan-neue-landesweite-plattform-fuer-sichere-nutzung-von,cases.csv references.bib
+https://www.zml.kit.edu/downloads/bwGPT_Abschlussempfehlung_final.pdf,cases.csv cost_inputs.csv references.bib
+https://laist.com/news/education/csu-renews-openai-contract-chatgpt-artificial-intelligence,cases.csv cost_inputs.csv references.bib
+https://its.uconn.edu/2026/06/15/upcoming-changes-to-chatgpt-edu-subscriptions/,cases.csv references.bib
+https://aiandeducation.mit.edu/report/,cases.csv references.bib
+https://ailab.gc.cuny.edu/blog/running-on-open-weights/,cases.csv references.bib
+https://aclanthology.org/2026.findings-emnlp.335/,cases.csv references.bib
+https://github.com/HPMLL/BurstGPT,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/25956497716,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/23636886937,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/26016885799,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/21732268348,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/26016387220,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/27431570825,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/41003299710,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/48827691454,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/48522084620,cost_inputs.csv
+https://github.com/SemiAnalysisAI/InferenceX/actions/runs/49053643376,cost_inputs.csv
+https://developers.openai.com/api/docs/pricing,cost_inputs.csv references.bib
+https://ted.europa.eu,cost_inputs.csv references.bib
+https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html,cost_inputs.csv
+https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html,cost_inputs.csv
+https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers,cost_inputs.csv references.bib
+https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205,cost_inputs.csv references.bib
+https://www.dfg.de/formulare/60_12/v/60_12_-2026-_en.pdf,cost_inputs.csv references.bib
+https://data.ecb.europa.eu/data/datasets/EXR,cost_inputs.csv
+https://platform.claude.com/docs/en/about-claude/pricing,cost_inputs.csv
+https://www.ovhcloud.com/en/public-cloud/prices/,cost_inputs.csv references.bib
+https://cloud.ionos.de/preise,cost_inputs.csv
+https://openrouter.ai/api/v1/models,cost_inputs.csv references.bib
+https://ted.europa.eu/en/notice/-/detail/142055-2025,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/781919-2025,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/823778-2025,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/617649-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/638939-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/724214-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/816846-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/874819-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/433034-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/852047-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/102529-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/349767-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/260187-2025,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/306611-2025,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/841702-2026,server_contracts.csv
+https://ted.europa.eu/en/notice/-/detail/436838-2026,server_contracts.csv
+https://proceedings.mlsys.org/paper_files/paper/2024/file/b74a8de47d2b3c928360e0a011f48351-Paper-Conference.pdf,references.bib
+https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.pdf,references.bib
+https://www.dh.nrw/fileadmin/user_upload/dh-nrw/pdf_word_Dokumente/2025-11-24_DHNRW_KI-Grundversorgung_fuer_Hochschulen_als_Verbundaufgabe.pdf,references.bib
+https://idw-online.de/de/news855838,references.bib
+https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/,references.bib
+https://github.com/SemiAnalysisAI/InferenceX,references.bib
+https://inferencex.semianalysis.com,references.bib
+https://registryservices.ed.ac.uk/sites/default/files/2026-07/Democratising\%20Innovation\%3A\%20How\%20equitable\%20access\%20to\%20GenAI\%20fosters\%20belonging\%20and\%20empowers\%20the\%20Student\%20Voice.pdf,references.bib
+https://github.com/mlcommons/inference_results_v6.1,references.bib
+https://github.com/mlcommons/inference_results_v6.0,references.bib
+https://github.com/mlcommons/inference_results_v5.1,references.bib
+https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc,references.bib
+https://docs.nvidia.com/deploy/nvidia-smi/index.html,references.bib
+https://huggingface.co/openai/gpt-oss-120b,references.bib
+https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B,references.bib
+https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B-FP8,references.bib
+https://huggingface.co/unsloth/Qwen3.8-2.4T-A95B-GGUF,references.bib
+https://hochschulforumdigitalisierung.de/wp-content/uploads/2025/11/HFD_AP_89_Souveraene_digitale_Infrastrukturen_an_Hochschulen_2025.pdf,references.bib
+https://huggingface.co/zai-org/GLM-5.1,references.bib
+https://huggingface.co/zai-org/GLM-5.1-FP8,references.bib
+https://huggingface.co/nvidia/GLM-5.1-NVFP4,references.bib
+https://www.ajayk.sh/blog/self-hosting-llms-vs-api-costs-2026/,references.bib
+https://huggingface.co/Qwen/Qwen3.6-35B-A3B,references.bib
+https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8,references.bib
+https://www.uned.es/universidad/dam/inicio/institucional/areas-direccion/vicerrectorados/innovacion-educativa/doc/Gu\%C3\%ADa-genIA-Estudiantes.pdf,references.bib
+https://docs.openwebui.com/features/knowledge/document-settings,references.bib
+https://docs.openwebui.com/getting-started/essentials,references.bib
+https://opencode.ai/docs/tools/,references.bib
+https://opencode.ai/docs/compaction/,references.bib
+https://github.com/pgvector/pgvector,references.bib

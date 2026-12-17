@@ -1,0 +1,14 @@
+item,value,unit,source_or_note
+embedding model,Qwen3-Embedding-0.6B,,"Open, Apache 2.0, built on the Qwen3 language models (Zhang et al. 2025)"
+computer,Intel Core Ultra 7 155H laptop without GPU (11 cores),,"Own measurement, 17 December 2026; float32 (bfloat16 is emulated on this processor and much slower)"
+English passages embedded,64,passages,"Mean 510 tokens, 32,616 tokens in all, 279.5 s"
+English speed,117,tokens per second,Own measurement
+Spanish passages embedded,64,passages,"Mean 601 tokens, 38,452 tokens in all, 345.6 s"
+Spanish speed,111,tokens per second,Own measurement
+time to embed one question,0.37,seconds,Own measurement
+brute-force search among 100000 passages,0.044,seconds per question,"Own measurement; 1,024 numbers per vector, 410 MB of 32-bit vectors, no index"
+600-page textbook,about 1,hours of laptop time,"390,000 tokens in English (data/tokens_per_page.csv), 3.6% more with this tokenizer"
+storage of one vector in pgvector,4104,bytes,"4 x 1,024 + 8 bytes (pgvector documentation); half precision: 2 x 1,024 + 8 = 2,056 bytes"
+storage of one passage with text and index,about 10.9,kB,"Our estimate: 4.1 kB vector, 2.5 kB text, an index of about the vector size plus links; about 6.8 kB in half precision"
+storage of a 600-page textbook,about 9,MB,"781 passages of 500 tokens in English, 904 in Spanish (about 10 MB)"
+price of the same embedding model at the European provider,0.01,USD per million tokens,"OVHcloud price list, 16 December 2026; bge-m3 also 0.01, qwen3-embedding-8b 0.12"

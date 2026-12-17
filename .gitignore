@@ -1,0 +1,21 @@
+# Not for distribution
+# Full texts of the reviewed documents (copyright) and Scopus / Web of Science exports (licence)
+related_work/
+# Contains abstracts from Scopus and Web of Science, which may not be shared
+review/merged.json
+# Internal notes
+proposal.md
+related-work.md
+
+# The article itself stays out until it is published; its figures and their programs are included
+manuscript/*
+!manuscript/figures/
+
+# By-products
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store

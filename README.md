@@ -1,0 +1,59 @@
+# The real cost of open-weight language models for universities: data and code
+
+Data, cost model, simulation and figure programs of the article *The real cost of open-weight language models
+for universities: Keeping the hardware busy is harder than paying for it* (submitted to *Education and
+Information Technologies*).
+
+## Contents
+
+| Folder or file | What it holds |
+|---|---|
+| `data/` | Inputs of the cost model with their sources (`cost_inputs.csv`), the 32 university services (`cases.csv`), server contracts, speed curves, the chat log that the simulation replays, operating data of two services, tokens per page |
+| `model/` | The cost model (`cost_model.py`), the simulation of the busiest week (`simulate_load.py`) and their tests |
+| `review/` | The review of university services: query scripts, merge, screening decisions (`records.csv`), PRISMA counts and diagram |
+| `manuscript/figures/` | Programs and data of the six figures |
+| `queries.txt` | The search query for each database, the screening criteria and the history of the search |
+
+## Reproduce the results
+
+The cost model, the simulation and their tests need only Python 3.10 or later, without extra packages.
+
+```
+python3 model/test_cost_model.py        # checks against published figures and hand calculations
+python3 model/test_simulate_load.py     # checks of the simulation (about a minute)
+python3 model/cost_model.py             # the tables of the article
+python3 model/simulate_load.py          # students per copy and peak factors (a few minutes)
+python3 model/simulate_load.py zones    # universities in other time zones that share a server
+cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 3-6 (R with ggplot2)
+pdflatex Fig1.tex                       # Figure 1; Figure 2 comes from review/ (see review/README.md)
+```
+
+Two helper scripts need more software: `model/tokens_per_page.py` (tiktoken, a LaTeX installation and internet
+access) and `model/time_embeddings.py` (NumPy and PyTorch).
+
+## What is not included
+
+- The full texts of the reviewed documents (copyright) and the exports of Scopus and Web of Science (licence).
+  The query in `queries.txt` reproduces them; `review/README.md` explains how to rebuild the merged records.
+- `review/merged.json`, because it contains abstracts from Scopus and Web of Science. `review/records.csv`
+  lists every record with the stage it reached, without abstracts.
+
+## Licences and sources
+
+- Code: MIT licence (`LICENSE`).
+- Data compiled for this study: CC BY 4.0 (`LICENSE-DATA.md`).
+- Third-party data keep their own licences and must be credited:
+  - `data/chat_log.csv`: two weeks of the BurstGPT traces (Wang et al., 2025, KDD), CC BY 4.0.
+  - `data/speed_curves.csv`: InferenceX benchmark results (SemiAnalysis), Apache 2.0.
+  - `data/mlperf.csv`: results of MLPerf Inference v5.1 (MLCommons). Our ratios are not verified by MLCommons
+    Association. The MLPerf name and logo are registered and unregistered trademarks of MLCommons Association in
+    the United States and other countries. All rights reserved. Unauthorized use strictly prohibited.
+    See www.mlcommons.org for more information.
+  - `data/server_contracts.csv`: contract award notices of Tenders Electronic Daily (European Union).
+  - `data/nrp_hourly.csv`: hourly figures per model from the public status page of the National Research Platform.
+  - `review/raw/`: metadata from OpenAlex (CC0) and arXiv (CC0).
+- Every figure in `data/cost_inputs.csv` and `data/cases.csv` gives its source and the date on which it was read.
+
+## How to cite
+
+See `CITATION.cff`. A DOI will be added with the first release.
