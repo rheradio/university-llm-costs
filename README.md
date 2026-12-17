@@ -1,7 +1,7 @@
 # University LLM cost model: data and code
 
-Data, cost model, simulation and figure programs of the article *Estimating the cost per student of running
-open-weight language models on university hardware* (submitted to *Education and Information Technologies*).
+Data, cost model, simulation and figure programs of the article *Estimating the Cost per Student of Running
+Open-Weight Language Models on University Hardware* (submitted to *Education and Information Technologies*).
 
 **User manual:** [user_manual.pdf](user_manual.pdf) explains how to install the tool, estimate the costs of your own
 university, adapt the inputs and read the results.

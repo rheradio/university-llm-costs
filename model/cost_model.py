@@ -47,7 +47,7 @@ USES = {
     "light": "Light chat",
     "course": "Course assistant",
     "tutor": "Intensive tutor",
-    "textbook": "Intensive tutor with 200 pages in context",
+    "textbook": "Tutor with material",
     "coding": "Coding agent",
 }
 LONG_CONTEXT = ("textbook", "coding")  # requests far longer than the 8,000 tokens of the speed tests

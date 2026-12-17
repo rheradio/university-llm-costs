@@ -11,7 +11,7 @@ use,course.output,tokens per active student per month,,7917,,measured,"bwGPT: 19
 use,tutor.fresh,tokens per active student per month,,1300000,,derived,"Elhaimeur and Chrisochoides 2026: 675 questions per 15-week semester, 6,671 input and 767 output tokens each",https://arxiv.org/abs/2604.24110,"Token counts measured; number of questions assumed by the authors, for one course"
 use,tutor.cached,tokens per active student per month,,0,,derived,Elhaimeur and Chrisochoides 2026,https://arxiv.org/abs/2604.24110,
 use,tutor.output,tokens per active student per month,,150000,,derived,Elhaimeur and Chrisochoides 2026,https://arxiv.org/abs/2604.24110,
-use,textbook.fresh,tokens per active student per month,,1300000,,assumption,"The tutor above with 100,000 tokens (about 200 pages) of shared course material in every question",,"Hypothetical. The material is processed once and reused. It must fit in the context of the model: 131,072 tokens for gpt-oss-120b"
+use,textbook.fresh,tokens per active student per month,,1300000,,assumption,"The tutor above with 100,000 tokens (about 150 textbook pages) of shared course material in every question",,"Hypothetical. The material is processed once and reused. It must fit in the context of the model: 131,072 tokens for gpt-oss-120b"
 use,textbook.cached,tokens per active student per month,,19500000,,assumption,"195 questions per month x 100,000 tokens",,
 use,textbook.output,tokens per active student per month,,150000,,assumption,As the tutor above,,
 use,coding.fresh,tokens per active student per month,,1387000,,derived,"GitHub Copilot traces: median 3.2 million input and 33,000 output tokens per user and week",https://arxiv.org/abs/2608.00101,"Professional users, not students. One in ten used 12 times more"
