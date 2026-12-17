@@ -1,5 +1,5 @@
 LITERATURE SEARCH: ONE QUERY IN FOUR DATABASES
-Article: "Affordable but idle: The cost per student of running open-weight language models on university hardware"
+Article: "Estimating the cost per student of running open-weight language models on university hardware"
 
 
 1. WHAT WAS DONE
