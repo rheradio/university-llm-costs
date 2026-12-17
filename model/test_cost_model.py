@@ -175,6 +175,19 @@ class Estimate(unittest.TestCase):
         self.assertIn(cm.euros(own), text)          # the same cost as Table 9 of the article
         self.assertIn("at no size up to 500,000 students", text)
 
+    def test_estimate_with_own_inputs(self):
+        import contextlib, io, tempfile, pathlib
+        rows = (cm.DATA / "cost_inputs.csv").read_text(encoding="utf-8").splitlines()
+        rows = [r.replace("people,fte_cost,EUR per person per year,60000,88200,", "people,fte_cost,EUR per person per year,60000,44100,") for r in rows]
+        with tempfile.TemporaryDirectory() as d:
+            mine = pathlib.Path(d) / "my_inputs.csv"
+            mine.write_text("\n".join(rows) + "\n", encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                cm.estimate(30000, "course", mine)
+        cheaper = cm.yearly_cost("medium-h100", {**V, "fte_cost": 44100}, "course", 30000)
+        self.assertIn(cm.euros(cheaper), out.getvalue())   # half the cost of a person lowers the yearly cost
+
 
 if __name__ == "__main__":
     unittest.main()

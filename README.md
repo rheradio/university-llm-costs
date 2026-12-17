@@ -4,6 +4,9 @@ Data, cost model, simulation and figure programs of the article *Affordable but 
 running open-weight language models on university hardware* (submitted to *Education and Information
 Technologies*).
 
+**User manual:** [user_manual.pdf](user_manual.pdf) explains how to install the tool, estimate the costs of your own
+university, adapt the inputs and read the results.
+
 ## Contents
 
 | Folder or file | What it holds |
@@ -32,13 +35,14 @@ pdflatex Fig1.tex                       # Figure 1; Figure 2 comes from review/ 
 
 ```
 python3 model/cost_model.py estimate 45000 tutor   # enrolled students; use: light, course, tutor, textbook or coding
+python3 model/cost_model.py estimate 45000 tutor --inputs my_inputs.csv   # with your own copy of the inputs
 ```
 
 It prints what each option would cost per year and per student, the GPUs to buy, how busy they would be, and from
 how many students own hardware would cost less than the same model from a provider. It uses the central values of
-`data/cost_inputs.csv`. To adapt the estimate, change the column `central` there: for example the price per GPU, the
+`data/cost_inputs.csv`. To adapt the estimate, copy that file, change the column `central` of the copy and pass it with `--inputs`: for example the price per GPU, the
 yearly cost of one person, the price of electricity, the share of active students or the tokens per student. Each
-row gives the source of its value.
+row gives the source of its value. The [user manual](user_manual.pdf) explains each step.
 
 ## Other scripts
 

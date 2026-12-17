@@ -1,0 +1,323 @@
+% User manual of the university LLM cost model.
+% Build from the repository root:  pdflatex -output-directory=docs docs/user_manual.tex  (twice), then copy
+% docs/user_manual.pdf to user_manual.pdf
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{pblue}{HTML}{4477AA}
+\definecolor{pred}{HTML}{EE6677}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{pblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\usepackage{booktabs,array,tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{pblue!7}, columns=fullflexible, keepspaces=true,
+        frame=single, framerule=0pt, framesep=5pt, xleftmargin=5pt, xrightmargin=5pt, aboveskip=8pt, belowskip=8pt}
+\usepackage[colorlinks=true, linkcolor=pblue, urlcolor=pblue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\eur}{\texteuro}
+
+\begin{document}
+
+{\color{pblue}\rule{\linewidth}{1.5pt}}\par
+{\Huge\bfseries University LLM cost model}\par\vspace{4pt}
+{\Large User manual}\par\vspace{6pt}
+{\color{pblue}\rule{\linewidth}{0.6pt}}\par
+\vspace{4pt}
+Version 1.0, 17 December 2026\\
+Repository: \url{https://github.com/rheradio/university-llm-costs}\\
+Article: \emph{Affordable but idle: The cost per student of running open-weight language models on university
+hardware}, submitted to \emph{Education and Information Technologies}.
+
+\tableofcontents
+
+\section{What the tool does}
+
+The tool estimates what it would cost a university to offer an open-weight language model to its students, and it
+compares running the model on the university's own hardware with other ways to offer a model. For a number of
+enrolled students and a type of use, it gives:
+\begin{itemize}
+\item the yearly cost of eleven options, in total and per enrolled student;
+\item for each option with own hardware, the graphics processing units (GPUs) to buy, how busy they would be over the
+year, and the most that students could ever use of them;
+\item the size of university from which own hardware would cost less than the same model from a provider.
+\end{itemize}
+
+It consists of two programs. The \emph{cost model} (\code{model/cost\_model.py}) does every calculation in this
+manual. The \emph{simulation of the busiest week} (\code{model/simulate\_load.py}) estimates how much faster than the
+mean the hardware must be to answer every question on time; the cost model uses its result as an input. Sections 3.3
+and 3.4 of the article describe both programs, and Section 3.6 explains how they were checked against published
+bills, prices and benchmarks.
+
+\subsection*{What the tool does not do}
+\begin{itemize}
+\item It estimates; it does not forecast. Its results are only as good as its inputs, and the prices of GPUs and
+providers change fast. The inputs in the repository are those of 16 December 2026.
+\item It counts the hardware, its maintenance, electricity, the staff who run the service and administration. It
+leaves out the building, the development of applications and the training of teachers.
+\item All costs are in euros without value-added tax.
+\end{itemize}
+
+\section{Installing}
+
+You need Python 3.10 or later. The cost model, the simulation and their tests use only the standard library, so
+there is nothing else to install. Redrawing the figures of the article also needs R with the package ggplot2 and a
+LaTeX installation.
+
+Download the repository, either with Git or with \emph{Code $\rightarrow$ Download ZIP} on its page, and check that
+the tool works:
+\begin{lstlisting}
+git clone https://github.com/rheradio/university-llm-costs.git
+cd university-llm-costs
+python3 model/test_cost_model.py
+\end{lstlisting}
+The last command runs 25 checks and ends with \code{OK}. All commands in this manual run from the folder
+\code{university-llm-costs}. On Windows, write \code{python} instead of \code{python3}, or use the Windows
+Subsystem for Linux.
+
+\section{A first estimate}
+
+To estimate the costs of a course assistant for a university of 30,000 enrolled students, run:
+\begin{lstlisting}
+python3 model/cost_model.py estimate 30000
+\end{lstlisting}
+The tool prints a table in Markdown format, which you can paste into most editors:
+
+\medskip
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Option & \eur{} per year & \eur{} per student & GPUs & In use & Most \\
+\midrule
+Own hardware, small model (Qwen 3.6 35B on H100) & 140,207 & 4.67 & 4 & 1.7\% & 11.2\% \\
+Own hardware, medium model (gpt-oss-120b on B200) & 224,769 & 7.49 & 8 & 0.1\% & 13.0\% \\
+Own hardware, medium model (gpt-oss-120b on H100) & 140,207 & 4.67 & 4 & 1.0\% & 7.4\% \\
+Own hardware, large model (GLM-5.1 on B200, 4-bit) & 224,769 & 7.49 & 8 & 1.5\% & 7.4\% \\
+Own hardware, large model (GLM-5.1 on H200, 8-bit) & 291,492 & 9.72 & 16 & 3.1\% & 7.4\% \\
+Shared service, same small model (GWDG price list) & 114,396 & 3.81 & & & \\
+API, same medium open model, hosted in Europe & 50,038 & 1.67 & & & \\
+API, same large open model (GLM-5.1) & 63,103 & 2.10 & & & \\
+API, low-cost commercial model (GPT-6 Luna) & 49,534 & 1.65 & & & \\
+API, stronger commercial model (GPT-6.2 Sol) & 69,169 & 2.31 & & & \\
+Campus licence (California State price) & 640,044 & 21.3 & & & \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+The last three column names are shortened here. The columns mean:
+\begin{description}[leftmargin=0pt, labelsep=0.5em]
+\item[Option.] One way to offer the model (Section~\ref{sec:options}).
+\item[\eur{} per year.] The total yearly cost, with staff and administration. For own hardware, the price of the
+servers is spread over their years of use.
+\item[\eur{} per student.] The yearly cost divided by the enrolled students, whether they use the service or not.
+\item[GPUs to buy.] For own hardware: enough GPUs to answer on time at the busiest moments, plus a spare copy of the
+model, in whole servers.
+\item[Share of full speed in use.] The share of what these GPUs could process in a year that the students would use.
+\item[Most that students can use.] The share that students would reach if the hardware were full at the busiest hour.
+More students would need more hardware, so the share cannot grow beyond this value.
+\end{description}
+
+Below the table, two lines say from how many students own hardware would cost less than the same model from a
+provider. ``At no size up to 500,000 students'' means that it never does in that range.
+
+In this example, the smallest server for the medium model, with four H100, costs \eur140,207 a year, or \eur4.67 per
+student, and would work at 1.0\% of its full speed. The same model from a European provider costs \eur50,038 a year,
+or \eur1.67 per student. These are the figures of Fig.~1 of the article.
+
+\section{Choosing the use}
+
+Write the type of use after the number of students:
+\begin{lstlisting}
+python3 model/cost_model.py estimate 45000 tutor
+\end{lstlisting}
+The five uses differ in the tokens that each active student sends and receives in a month. A token is a word or a
+piece of a word. \emph{Repeated} input is text that the model has already read in an earlier question, such as the
+earlier turns of a conversation; it takes a tenth of the GPU time of new input.
+
+\medskip
+{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.33\linewidth}rrrL@{}}
+\toprule
+Use & What it is & New input & Repeated & Output & Source \\
+\midrule
+\code{light} & Occasional general questions & 19,500 & 0 & 6,100 & Chat log (BurstGPT) \\
+\code{course} & Course assistant: questions about a course & 122,917 & 120,833 & 7,917 & bwGPT, 15 universities \\
+\code{tutor} & Intensive tutor, with the current lesson in each question & 1,300,000 & 0 & 150,000 & Elhaimeur and Chrisochoides (2026) \\
+\code{textbook} & The tutor with 100,000 tokens of course material in each question & 1,300,000 & 19,500,000 & 150,000 & Hypothetical \\
+\code{coding} & Coding agent that reads and changes code by itself & 1,387,000 & 12,480,000 & 143,000 & GitHub Copilot traces, B.~Liu et al. (2026) \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+The figures are tokens per active student and month. If none fits your service, change them as Section~\ref{sec:own}
+explains.
+
+\section{The options compared}\label{sec:options}
+
+\begin{description}[leftmargin=0pt, labelsep=0.5em]
+\item[Own hardware.] The university buys servers and runs the model itself. The tool offers three models: the
+\emph{small} model, Qwen3.6-35B-A3B, on one H100 per copy, with the speed that GWDG measured in daily operation;
+the \emph{medium} model, gpt-oss-120b with 4 bits, on two H100 or one B200 per copy; and the \emph{large} model,
+GLM-5.1, with 4 bits on four B200 or with 8 bits on eight H200 per copy. Servers have four H100 or eight B200 or
+H200 GPUs.
+\item[Shared service.] Another institution runs the model for several and sells yearly plans. The tool uses the
+price list of GWDG, the computing centre of the University of G\"ottingen and the Max Planck Society.
+\item[Provider of the same open model.] A company runs the same model and charges per token: OVHcloud for the medium
+model and the prices listed by OpenRouter for the large one.
+\item[Commercial model.] A model of a commercial supplier, used through its programming interface and paid per token:
+a low-cost one and a stronger one.
+\item[Campus licence.] A price per possible user and year, as California State University pays.
+\end{description}
+Every option that does not run on own hardware also needs half a person to run the gateway, support users and manage
+the contract.
+
+\section{Using your own figures}\label{sec:own}
+
+All inputs are in the file \code{data/cost\_inputs.csv}, one per row. Each row has a \code{key}, its \code{unit}, a
+\code{low}, a \code{central} and a \code{high} value, the quality of the figure (\code{grade}), its \code{source} and
+a link. The estimates use the \code{central} values.
+
+To adapt the tool to your university:
+\begin{enumerate}
+\item Copy \code{data/cost\_inputs.csv} to a new file, for example \code{my\_inputs.csv}, and keep the original.
+\item Open the copy in a spreadsheet or a text editor and change the \code{central} value of the rows that you know.
+Keep the keys and the units. Save it as comma-separated values.
+\item Run the estimate with your file:
+\begin{lstlisting}
+python3 model/cost_model.py estimate 45000 tutor --inputs my_inputs.csv
+\end{lstlisting}
+\end{enumerate}
+
+These are the inputs that a university is most likely to know better than the repository:
+
+\medskip
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l L r@{}}
+\toprule
+\normalfont Key & Meaning & Central value \\
+\midrule
+active\_share & Share of enrolled students who use the service in a month & 0.2 \\
+active\_months & Months of use per year & 10 \\
+h100.price, b200.price, h200.price & Price of one GPU, server included (\eur) & 30,475; 45,358; 34,829 \\
+lifetime\_years & Years over which the hardware is paid & 4 \\
+maintenance & Yearly maintenance and network, as a share of the yearly hardware cost & 0.12 \\
+electricity & Price of electricity (\eur{} per kWh, without value-added tax) & 0.18 \\
+pue & Energy of the data centre / energy of the computers & 1.52 \\
+fte\_cost & Yearly cost of one person (\eur) & 88,200 \\
+min\_fte & People for a service with own hardware & 1 \\
+gpus\_per\_fte & GPUs per person, when a service needs more than the minimum staff & 22 \\
+remote\_fte & People when the model runs elsewhere & 0.5 \\
+overhead & Administration as a share of the total cost & 0.09 \\
+spare\_copies & Extra copies of the model, in case one fails & 1 \\
+efficiency & Real speed / speed in benchmarks & 0.5 \\
+gpt-oss-120b.input, .cached, .output & Prices of the provider of the medium model (US\$ per million tokens) & 0.09; 0.09; 0.47 \\
+usd\_per\_eur & US dollars per euro & 1.0733 \\
+course.fresh, .cached, .output & Tokens per active student and month (also for \code{light}, \code{tutor}, \code{textbook} and \code{coding}) & see Section 4 \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+Some advice:
+\begin{itemize}
+\item If you have logs of a service, turn them into tokens per active student and month: new input, repeated input
+(often called cached input) and output. Gateways and providers usually report these three numbers.
+\item Prices of GPUs are in euros; prices of tokens are in US dollars per million tokens, and the tool converts them
+with \code{usd\_per\_eur}.
+\item Leave \code{peak\_factor} as it is unless you have measured the rhythm of your own service or rerun the
+simulation (Section~\ref{sec:simulation}). Leave the rows of the group \code{speed} unless you have measured your
+own hardware.
+\item The \code{low} and \code{high} values matter only for the uncertainty analysis of the full run
+(Section~\ref{sec:full}).
+\end{itemize}
+
+\section{All the results of the article}\label{sec:full}
+
+\begin{lstlisting}
+python3 model/cost_model.py > results.md
+python3 model/cost_model.py --inputs my_inputs.csv > my_results.md
+\end{lstlisting}
+The first command writes the 16 tables of the article to \code{results.md}, in about ten seconds; the second does
+the same with your inputs. Among them are the GPUs to buy for each use and size, where the money of one server goes,
+the share of full speed at which own hardware costs as much as a provider, and the uncertainty: the first table gives,
+in brackets, the 5th and 95th percentiles of 4,000 random combinations of the \code{low}, \code{central} and
+\code{high} values.
+
+\section{The simulation of the busiest week}\label{sec:simulation}
+
+\begin{lstlisting}
+python3 model/simulate_load.py         # peak factor (a few minutes)
+python3 model/simulate_load.py zones   # universities in other time zones
+\end{lstlisting}
+The simulation replays the busiest week of a real chat service and adds students until one copy of the model no
+longer answers on time: 99\% of the answers must start within 3 seconds and continue at 80 milliseconds per token
+or less. It reports how many students one copy serves and the \emph{peak factor}: how many times faster than the mean
+the hardware must be. The cost model uses 5.6, the value for a course assistant with the medium model on two H100.
+
+Rerun the simulation if you change the tokens per question or the speed of the hardware a lot, and copy the peak
+factor that it reports into \code{peak\_factor} in your inputs. The rhythm of questions is in
+\code{data/chat\_log.csv} (columns \code{log}, \code{second}, \code{input\_tokens}, \code{output\_tokens}). With a
+log of your own service in the same format, the simulation would give the peak factor of your students.
+
+\section{How to read the results}
+
+\begin{itemize}
+\item \textbf{Compare how busy the hardware would be with how busy it must be.} Own hardware costs as little as a
+provider only if it works at a certain share of its full speed all year; the full run gives that share for each
+server (61\% for four H100 with a course assistant). If the most that students can use is far below it, as
+happens with teaching, no number of students will make own hardware the cheaper option.
+\item \textbf{Look at people first.} With one server, the person who runs it usually costs more than the hardware. If
+another unit of the university already runs GPUs, set \code{min\_fte} to the share of a person that the service would
+really add.
+\item \textbf{Check the inputs that matter most.} With one server, these are the staff (\code{min\_fte},
+\code{fte\_cost}); with many GPUs, the demand (\code{active\_share}, the tokens per student) and the speed
+(\code{efficiency}, \code{peak\_factor}). Fig.~6 of the article shows their effect.
+\item \textbf{Measure tokens, not GPU utilisation.} The utilisation that monitoring tools display is the share of time
+in which a GPU does anything, however little. The tokens processed per day, compared with what the hardware could
+process at full speed, show how busy it really is.
+\end{itemize}
+
+\section{How the cost model calculates}
+
+The cost model works in four steps, which Section 3.3 of the article explains with the example of Section 3 of this
+manual (a course assistant for 30,000 students):
+\begin{enumerate}
+\item \textbf{GPU time of one active student} in a month, from the tokens of the use and the time that a GPU takes to
+read and to write one token, at the real speed.
+\item \textbf{Mean number of GPUs at work}: that time multiplied by the active students, divided by the seconds of a
+month.
+\item \textbf{GPUs to buy}: enough for the busiest moments (the mean multiplied by the peak factor), in whole copies of
+the model, plus the spare copies, in whole servers.
+\item \textbf{Yearly cost}: the price of the GPUs spread over their years of use, maintenance, electricity, staff and
+administration.
+\end{enumerate}
+The other options cost the tokens at the price of each provider, the yearly plan of the shared service or the
+licence, plus half a person and administration.
+
+\section{Checking the tool}
+
+\begin{lstlisting}
+python3 model/test_cost_model.py       # 25 checks, under a second
+python3 model/test_simulate_load.py    # 10 checks, one or two minutes
+\end{lstlisting}
+The checks compare the tool with figures that it does not use as inputs: a monthly bill of a university service, the
+prices of a shared service, a published payback calculation, the hardware of a national plan, benchmark speeds and
+queueing theory (Table~6 of the article). Run them after you change the code.
+
+\section{Help and citation}
+
+Report problems or ask questions on the \emph{Issues} page of the repository:
+\url{https://github.com/rheradio/university-llm-costs/issues}. If you use the tool in a study or a report, please
+cite the article.
+
+\end{document}

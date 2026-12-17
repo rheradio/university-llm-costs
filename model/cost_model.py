@@ -10,6 +10,8 @@ or to estimate the costs of one university, with the central values of data/cost
 (replace them with your own figures to adapt the estimate):
 
     python3 model/cost_model.py estimate 45000 tutor     # students; use: light, course, tutor, textbook or coding
+    python3 model/cost_model.py estimate 45000 tutor --inputs my_inputs.csv     # with your own copy of the inputs
+    python3 model/cost_model.py --inputs my_inputs.csv                           # all the tables, with your inputs
 """
 import csv
 import math
@@ -288,8 +290,8 @@ def table(head, rows):
     print()
 
 
-def main():
-    inputs = load_inputs()
+def main(path=None):
+    inputs = load_inputs(Path(path)) if path else load_inputs()
     v, worst = central(inputs), least_favourable(inputs)
     sizes = (5000, 30000, 200000)
 
@@ -405,12 +407,13 @@ def main():
            "Share of full speed in use, 4 H100"], rows)
 
 
-def estimate(students, use="course"):
+def estimate(students, use="course", path=None):
     """What each option costs one university, how many GPUs it would buy and how busy they would be."""
     if use not in USES:
         raise SystemExit(f"Unknown use '{use}'. Choose one of: {', '.join(USES)}")
-    v = central(load_inputs())
-    print(f"## {students:,} enrolled students, {USES[use].lower()}, central values of data/cost_inputs.csv\n")
+    path = Path(path) if path else DATA / "cost_inputs.csv"
+    v = central(load_inputs(path))
+    print(f"## {students:,} enrolled students, {USES[use].lower()}, central values of {path.name}\n")
     rows = []
     for o in (*SETUPS, "shared", *APIS, "licence"):
         cost = yearly_cost(o, v, use, students)
@@ -432,7 +435,15 @@ def estimate(students, use="course"):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["estimate"]:
-        estimate(int(sys.argv[2].replace(",", "")), sys.argv[3] if len(sys.argv) > 3 else "course")
+    args = sys.argv[1:]
+    path = None
+    if "--inputs" in args:
+        i = args.index("--inputs")
+        path = args[i + 1]
+        del args[i:i + 2]
+    if args[:1] == ["estimate"]:
+        if len(args) < 2:
+            raise SystemExit("Usage: python3 model/cost_model.py estimate STUDENTS [USE] [--inputs FILE]")
+        estimate(int(args[1].replace(",", "")), args[2] if len(args) > 2 else "course", path)
     else:
-        main()
+        main(path)
