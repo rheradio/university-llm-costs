@@ -11,6 +11,9 @@ related-work.md
 manuscript/*
 !manuscript/figures/
 
+# Settings of local tools
+.serena/
+
 # By-products
 __pycache__/
 *.pyc
@@ -21,4 +24,6 @@ __pycache__/
 *.toc
 # The manual is built in docs/ and copied to the root
 docs/*.pdf
+# The flow diagram is built in review/ and copied to manuscript/figures/Fig3.pdf
+review/prisma.pdf
 .DS_Store

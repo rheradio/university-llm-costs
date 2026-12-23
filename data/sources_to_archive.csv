@@ -35,7 +35,7 @@ https://ted.europa.eu,cost_inputs.csv references.bib
 https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html,cost_inputs.csv
 https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html,cost_inputs.csv
 https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers,cost_inputs.csv references.bib
-https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205,cost_inputs.csv references.bib
+https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default,cost_inputs.csv references.bib
 https://www.dfg.de/formulare/60_12/v/60_12_-2026-_en.pdf,cost_inputs.csv references.bib
 https://data.ecb.europa.eu/data/datasets/EXR,cost_inputs.csv
 https://platform.claude.com/docs/en/about-claude/pricing,cost_inputs.csv

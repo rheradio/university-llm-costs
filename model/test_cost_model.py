@@ -172,7 +172,7 @@ class Estimate(unittest.TestCase):
         text = out.getvalue()
         self.assertIn("30,000 enrolled students", text)
         own = cm.yearly_cost("medium-h100", V, "course", 30000)
-        self.assertIn(cm.euros(own), text)          # the same cost as Table 9 of the article
+        self.assertIn(cm.euros(own), text)          # the same cost as Table 10 of the article
         self.assertIn("at no size up to 500,000 students", text)
 
     def test_estimate_with_own_inputs(self):

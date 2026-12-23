@@ -51,7 +51,7 @@ fig_b <- day_plot(week$research, "b   Use for research: tokens written per hour 
 fig1 <- fig_a / fig_b + plot_layout(axis_titles = "collect")
 save_figure("Fig5.pdf", fig1, 117, 52)
 
-# Fig. 2: cost per student by size of the university ----------------------------------------------
+# Fig. 6: cost per student by size of the university ----------------------------------------------
 cost <- read.csv("cost_by_size.csv")
 lines <- data.frame(students = cost$students, stack(cost[-1]))
 ends <- lines[lines$students == max(lines$students), ]
@@ -73,7 +73,7 @@ fig2 <- ggplot(lines, aes(students, values, colour = ind, linewidth = ind)) +
   theme(legend.position = "none", plot.margin = margin(4, 74, 2, 2))
 save_figure("Fig6.pdf", fig2, 100, 62)
 
-# Fig. 3: use of own hardware and use needed to match a provider ----------------------------------
+# Fig. 7: use of own hardware and use needed to match a provider ----------------------------------
 read_use <- function(panel, file) cbind(panel, read.csv(file))
 use <- rbind(read_use("a", "use_medium.csv"), read_use("b", "use_large.csv"))
 use$use <- factor(use$use, c("coding", "textbook", "tutor", "course"),
@@ -93,7 +93,7 @@ fig3 <- ggplot(points, aes(values, use)) +
   theme(panel.grid.major.y = element_blank(), panel.spacing = unit(5, "mm"), legend.location = "plot", legend.position = "bottom")
 save_figure("Fig7.pdf", fig3, 165, 42)
 
-# Fig. 4: what changes the cost most --------------------------------------------------------------
+# Fig. 8: what changes the cost most --------------------------------------------------------------
 read_changes <- function(panel, file) {
   d <- read.csv(file)
   rbind(data.frame(panel, d[c("row", "label", "middle")], value = d$low, end = "With the first value in brackets"),

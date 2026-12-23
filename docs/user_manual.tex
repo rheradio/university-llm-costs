@@ -71,8 +71,8 @@ leaves out the building, the development of applications and the training of tea
 \section{Installing}
 
 You need Python 3.10 or later. The cost model, the simulation and their tests use only the standard library, so
-there is nothing else to install. Redrawing the figures of the article also needs R with the package ggplot2 and a
-LaTeX installation.
+there is nothing else to install. Redrawing the figures of the article also needs R with the packages ggplot2
+and patchwork, and a LaTeX installation.
 
 Download the repository, either with Git or with \emph{Code $\rightarrow$ Download ZIP} on its page, and check that
 the tool works:
@@ -280,7 +280,7 @@ another unit of the university already runs GPUs, set \code{min\_fte} to the sha
 really add.
 \item \textbf{Check the inputs that matter most.} With one server, these are the staff (\code{min\_fte},
 \code{fte\_cost}); with many GPUs, the demand (\code{active\_share}, the tokens per student) and the speed
-(\code{efficiency}, \code{peak\_factor}). Fig.~6 of the article shows their effect.
+(\code{efficiency}, \code{peak\_factor}). Fig.~8 of the article shows their effect.
 \item \textbf{Measure tokens, not GPU utilisation.} The utilisation that monitoring tools display is the share of time
 in which a GPU does anything, however little. The tokens processed per day, compared with what the hardware could
 process at full speed, show how busy it really is.
