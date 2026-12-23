@@ -48,8 +48,8 @@ days <- c("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Sat
 fig_a <- day_plot(week$chat, "a   Use by people, the rhythm assumed for teaching: questions per hour to a chat service", seq(12, 156, 24), days, seq(24, 144, 24))
 fig_b <- day_plot(week$research, "b   Use for research: tokens written per hour by a research platform",
                   c(seq(18, 138, 24), 159), c(days[c(5:7, 1:3)], "Wednesday"), seq(6, 150, 24))
-fig1 <- fig_a / fig_b + plot_layout(axis_titles = "collect")
-save_figure("Fig5.pdf", fig1, 117, 52)
+fig5 <- fig_a / fig_b + plot_layout(axis_titles = "collect")
+save_figure("Fig5.pdf", fig5, 117, 52)
 
 # Fig. 6: cost per student by size of the university ----------------------------------------------
 cost <- read.csv("cost_by_size.csv")
@@ -59,7 +59,7 @@ ends$height <- ends$values * c(own = 0.85, provider = 0.95, shared = 1.2, commer
 names <- c(licence = "Campus licence", shared = "Shared service,\nsmall model",
            commercial = "Stronger commercial\nmodel, by API", provider = "Same medium model,\nfrom a provider",
            own = "Own hardware,\nmedium model")
-fig2 <- ggplot(lines, aes(students, values, colour = ind, linewidth = ind)) +
+fig6 <- ggplot(lines, aes(students, values, colour = ind, linewidth = ind)) +
   geom_line() +
   geom_text(aes(y = height, label = names[as.character(ind)]), ends, colour = "black", family = font, size = fs, size.unit = "pt",
             hjust = 0, lineheight = 0.95, nudge_x = 0.04) +
@@ -71,7 +71,7 @@ fig2 <- ggplot(lines, aes(students, values, colour = ind, linewidth = ind)) +
   scale_linewidth_manual(values = c(own = 1, provider = 1, shared = 0.9, commercial = 0.6, licence = 0.6)) +
   coord_cartesian(clip = "off") +
   theme(legend.position = "none", plot.margin = margin(4, 74, 2, 2))
-save_figure("Fig6.pdf", fig2, 100, 62)
+save_figure("Fig6.pdf", fig6, 100, 62)
 
 # Fig. 7: use of own hardware and use needed to match a provider ----------------------------------
 read_use <- function(panel, file) cbind(panel, read.csv(file))
@@ -81,7 +81,7 @@ use$use <- factor(use$use, c("coding", "textbook", "tutor", "course"),
 groups <- c(students30000 = "30,000 students", students200000 = "200,000 students", needed = "Needed to match a provider")
 points <- data.frame(use[c("panel", "use")], stack(use[names(groups)]))
 points$group <- factor(groups[as.character(points$ind)], groups)
-fig3 <- ggplot(points, aes(values, use)) +
+fig7 <- ggplot(points, aes(values, use)) +
   geom_segment(aes(x = students30000, xend = students200000), use, colour = pblue, linewidth = 0.8) +
   geom_point(aes(shape = group, colour = group, size = group), fill = "white", stroke = 0.9) +
   facet_wrap(~panel, labeller = as_labeller(panels("Medium model", "Large model"))) +
@@ -91,7 +91,7 @@ fig3 <- ggplot(points, aes(values, use)) +
   scale_x_continuous("Share of full speed in use over the year (%)", limits = c(0, 27.5), breaks = seq(0, 25, 5), expand = c(0.02, 0)) +
   ylab(NULL) +
   theme(panel.grid.major.y = element_blank(), panel.spacing = unit(5, "mm"), legend.location = "plot", legend.position = "bottom")
-save_figure("Fig7.pdf", fig3, 165, 42)
+save_figure("Fig7.pdf", fig7, 165, 42)
 
 # Fig. 8: what changes the cost most --------------------------------------------------------------
 read_changes <- function(panel, file) {
@@ -101,7 +101,7 @@ read_changes <- function(panel, file) {
 }
 changes <- rbind(read_changes("a", "sensitivity_small.csv"), read_changes("b", "sensitivity_large.csv"))
 changes$label <- reorder(paste(changes$panel, changes$label), changes$row)
-fig4 <- ggplot(changes, aes(y = label)) +
+fig8 <- ggplot(changes, aes(y = label)) +
   geom_linerange(aes(xmin = pmin(middle, value), xmax = pmax(middle, value), colour = end), linewidth = 3.2) +
   geom_vline(aes(xintercept = middle), linewidth = 0.4) +
   facet_wrap(~panel, ncol = 1, scales = "free", labeller = as_labeller(panels("Course assistant, 30,000 students, medium model", "Intensive GenAI tutor, 200,000 students, large model"))) +
@@ -110,4 +110,4 @@ fig4 <- ggplot(changes, aes(y = label)) +
   scale_y_discrete(NULL, labels = function(x) substring(x, 3)) +
   theme(panel.grid.major.y = element_blank(), panel.spacing = unit(3, "mm"), legend.location = "plot",
         legend.position = "bottom", plot.margin = margin(2, 8, 2, 2))
-save_figure("Fig8.pdf", fig4, 115, 70)
+save_figure("Fig8.pdf", fig8, 115, 70)

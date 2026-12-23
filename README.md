@@ -26,7 +26,7 @@ python3 model/test_simulate_load.py     # checks of the simulation (about a minu
 python3 model/cost_model.py             # the tables of the article
 python3 model/simulate_load.py          # students per copy and peak factors (a few minutes)
 python3 model/simulate_load.py zones    # universities in other time zones that share a server
-cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 5-8 (R with ggplot2 and patchwork)
+cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 5-8 (R with ggplot2 and patchwork, and Ghostscript)
 pdflatex Fig1.tex && pdflatex Fig2.tex && pdflatex Fig4.tex  # Figures 1, 2 and 4; Figure 3 comes from review/ (see review/README.md)
 ```
 
