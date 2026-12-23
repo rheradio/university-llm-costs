@@ -375,7 +375,7 @@ def main(path=None):
            for gpus in (SETUPS[s].gpus_per_server, 40, 200)])
     print("Share of full speed, average over the year. In brackets: from benchmark speed to the lowest real speed.\n")
 
-    print("## 13. Random combinations of the inputs in which own hardware is cheaper\n")
+    print("## 13. Share of the calculations with other values of the uncertain inputs in which own hardware is cheaper\n")
     table(["Use", "Own hardware", "Than", *(f"{n:,} students" for n in sizes)],
           [[USES[u], label(own), label(o), *(f"{100 * share_cheaper(own, o, inputs, u, n):.0f}%" for n in sizes)]
            for u in USES if u != "light" for own, service in SAME_MODEL_AS_A_SERVICE.items() for o in (service, "api-sol")])

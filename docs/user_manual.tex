@@ -249,8 +249,8 @@ python3 model/cost_model.py --inputs my_inputs.csv > my_results.md
 The first command writes the 16 tables of the article to \code{results.md}, in about ten seconds; the second does
 the same with your inputs. Among them are the GPUs to buy for each use and size, where the money of one server goes,
 the share of full speed at which own hardware costs as much as a provider, and the uncertainty: the first table gives,
-in brackets, the 5th and 95th percentiles of 4,000 random combinations of the \code{low}, \code{central} and
-\code{high} values.
+in brackets, the 5th and 95th percentiles of 4,000 calculations with other values of the uncertain inputs, chosen at
+random between \code{low} and \code{high} and most often near \code{central}.
 
 \section{The simulation of the busiest week}\label{sec:simulation}
 
