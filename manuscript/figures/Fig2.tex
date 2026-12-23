@@ -1,0 +1,55 @@
+% Fig. 2: three ways to give the course material to a GenAI tutor (Section 2.2), and the context that each fills with every question.
+% Bars on a common scale: the outline is the context of the medium model, 131,072 tokens (Table 2). Blue: all the tokens that the model reads with each question (material, question and earlier turns); white: context left unused.
+% Whole material: 101,000 tokens of material (about 150 textbook pages of 650 tokens) and 30 turns of about 1,000 tokens.
+% Retrieval: about 8,000 tokens, of which two passages of about 1,000 tokens (Liu et al. 2025).
+% Current part: about 6,700 tokens in all (Elhaimeur and Chrisochoides 2026).
+% Text at 6.9 pt, as in Fig. 1 (Helvetica scaled 0.92 at 7.5 pt). Include at natural size. Build: pdflatex Fig2.tex
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{pblue}{HTML}{4477AA}
+\definecolor{pred}{HTML}{EE6677}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\fontsize{7.5}{9}\selectfont,
+  box/.style={draw=pblue, line width=0.4pt, inner xsep=2pt, inner ysep=1.1pt, minimum height=4.4mm, anchor=west},
+  arr/.style={-{Stealth[length=1.4mm]}, line width=0.5pt}]
+\def\bx{100}            % left end of the bars
+\def\L{56}              % context of the medium model, 131,072 tokens
+\pgfmathsetmacro{\k}{\L/131.072}
+\def\h{1.8}             % half the height of a bar
+\node[anchor=base west] at (\bx,3) {What the model reads with each question};
+\node[anchor=base west] at (\bx,0) {Outline: the medium model's context, 131,072 tokens};
+% ---- label of the three ways, rotated, with a brace
+\draw[decorate, decoration={brace, amplitude=1.4mm}, line width=0.5pt] (-1.2,-20.4) -- (-1.2,-2.6);
+\node[rotate=90, align=center, font=\fontsize{7.5}{8.4}\selectfont] at (-6.4,-11.5) {Way of giving\\the material};
+% ---- row 1: whole material
+\def\y{-5}
+\node[anchor=west] at (0,\y) {1\enspace Whole material};
+\node[box] (w) at (24,\y) {The whole course, up to about 150 textbook pages};
+\draw[arr] (w.east) -- (\bx-1.2,\y);
+\fill[pblue] (\bx,\y+\h) rectangle ++({131*\k},-2*\h);
+\draw[pblue, line width=0.4pt] (\bx,\y+\h) rectangle ++(\L,-2*\h);
+\node[anchor=west, text=white] at (\bx+0.5,\y) {context full: about 131,000 tokens};
+% ---- row 2: retrieval
+\def\y{-11.5}
+\node[anchor=west] at (0,\y) {2\enspace Retrieval};
+\node[box] (m) at (24,\y) {Material of any length};
+\node[box] (s) at (52.5,\y) {Search, no GPU};
+\node[box] (p) at (75,\y) {A few passages};
+\draw[arr] (m.east) -- (s.west); \draw[arr] (s.east) -- (p.west); \draw[arr] (p.east) -- (\bx-1.2,\y);
+\fill[pblue] (\bx,\y+\h) rectangle ++({8*\k},-2*\h);
+\draw[pblue, line width=0.4pt] (\bx,\y+\h) rectangle ++(\L,-2*\h);
+\node[anchor=west] at ({\bx+8*\k+0.8},\y) {about 8,000 tokens};
+% ---- row 3: current part
+\def\y{-18}
+\node[anchor=west] at (0,\y) {3\enspace Current part};
+\node[box] (c) at (24,\y) {Video transcript, student's code, objectives};
+\draw[arr] (c.east) -- (\bx-1.2,\y);
+\fill[pblue] (\bx,\y+\h) rectangle ++({6.7*\k},-2*\h);
+\draw[pblue, line width=0.4pt] (\bx,\y+\h) rectangle ++(\L,-2*\h);
+\node[anchor=west] at ({\bx+6.7*\k+0.8},\y) {about 6,700 tokens};
+\end{tikzpicture}
+\end{document}

@@ -72,9 +72,6 @@ https://github.com/mlcommons/inference_results_v5.1,references.bib
 https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc,references.bib
 https://docs.nvidia.com/deploy/nvidia-smi/index.html,references.bib
 https://huggingface.co/openai/gpt-oss-120b,references.bib
-https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B,references.bib
-https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B-FP8,references.bib
-https://huggingface.co/unsloth/Qwen3.8-2.4T-A95B-GGUF,references.bib
 https://hochschulforumdigitalisierung.de/wp-content/uploads/2025/11/HFD_AP_89_Souveraene_digitale_Infrastrukturen_an_Hochschulen_2025.pdf,references.bib
 https://huggingface.co/zai-org/GLM-5.1,references.bib
 https://huggingface.co/zai-org/GLM-5.1-FP8,references.bib

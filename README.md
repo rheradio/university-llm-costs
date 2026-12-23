@@ -13,7 +13,7 @@ university, adapt the inputs and read the results.
 | `data/` | Inputs of the cost model with their sources (`cost_inputs.csv`), the 32 university services (`cases.csv`), server contracts, speed curves, the chat log that the simulation replays, operating data of two services, tokens per page |
 | `model/` | The cost model (`cost_model.py`), the simulation of the busiest week (`simulate_load.py`) and their tests |
 | `review/` | The review of university services: query scripts, the records that each database returned (`raw/`), merge, screening decisions (`records.csv`), PRISMA counts and diagram |
-| `manuscript/figures/` | Programs and data of the six figures |
+| `manuscript/figures/` | Programs and data of the eight figures |
 | `queries.txt` | The search query for each database, the screening criteria and the history of the search |
 
 ## Reproduce the results
@@ -26,8 +26,8 @@ python3 model/test_simulate_load.py     # checks of the simulation (about a minu
 python3 model/cost_model.py             # the tables of the article
 python3 model/simulate_load.py          # students per copy and peak factors (a few minutes)
 python3 model/simulate_load.py zones    # universities in other time zones that share a server
-cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 3-6 (R with ggplot2)
-pdflatex Fig1.tex                       # Figure 1; Figure 2 comes from review/ (see review/README.md)
+cd manuscript/figures && python3 make_data.py && Rscript figures.R   # Figures 5-8 (R with ggplot2)
+pdflatex Fig1.tex && pdflatex Fig2.tex && pdflatex Fig4.tex  # Figures 1, 2 and 4; Figure 3 comes from review/ (see review/README.md)
 ```
 
 ## Estimate the costs of your own university

@@ -1,0 +1,39 @@
+% Fig. 4: the cost model of Section 3.3 at a glance. Inputs (top) feed four steps (middle), whose result is compared with four other options (bottom).
+% Values of the worked example of Section 3.3: course assistant, 30,000 students, medium model on H100 GPUs (central values of Table 5):
+% t = 21.9 GPU-seconds a month; B = 0.050 GPUs; Bp = 0.28 GPUs, so one copy (2 H100) plus a spare copy, one server of 4 H100; C = EUR 140,207 a year,
+% EUR 4.67 per student; the same model from a provider, EUR 1.67 per student (Table 10).
+% Text at 6.9 pt, as in Figs. 1 and 2 (Helvetica scaled 0.92 at 7.5 pt). Include at natural size. Build: pdflatex
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{pblue}{HTML}{4477AA}
+\definecolor{pred}{HTML}{EE6677}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\fontsize{7.5}{9}\selectfont,
+  inp/.style={draw=pblue, execute at begin node={\hyphenpenalty=10000}, line width=0.4pt, align=center, inner sep=1.5pt, text width=36mm, minimum height=10.5mm, anchor=north west},
+  stp/.style={draw=pblue, line width=1.1pt, align=center, inner sep=1.5pt, text width=36mm, minimum height=11mm, anchor=north west},
+  res/.style={draw=pred, line width=1.1pt, align=center, inner sep=1.5pt, minimum height=8mm, anchor=north west},
+  arr/.style={-{Stealth[length=1.5mm]}, line width=0.5pt}]
+\def\w{38} \def\g{4.6}
+% ---- inputs
+\node[inp] (i1) at (0,0) {Tokens of an active student\\(Table~4); speed of the GPUs\\(InferenceX); real speed};
+\node[inp] (i2) at ({\w+\g},0) {Number of students;\\share active in a month};
+\node[inp] (i3) at ({2*(\w+\g)},0) {Peak factor (simulation,\\Section 3.4); GPUs per copy;\\spare copies; server size};
+\node[inp] (i4) at ({3*(\w+\g)},0) {Price and years of use;\\maintenance; electricity;\\staff; administration};
+% ---- steps
+\node[stp] (s1) at (0,-15) {\textbf{1 GPU time of one student}\\22 GPU-seconds a month};
+\node[stp] (s2) at ({\w+\g},-15) {\textbf{2 Mean GPUs at work}\\0.05 GPUs};
+\node[stp] (s3) at ({2*(\w+\g)},-15) {\textbf{3 GPUs to buy}\\4 H100: one server};
+\node[stp] (s4) at ({3*(\w+\g)},-15) {\textbf{4 Yearly cost}\\\texteuro 140,000};
+\foreach \k in {1,2,3,4} {\draw[arr] (i\k.south) -- (s\k.north);}
+\draw[arr] (s1.east) -- (s2.west); \draw[arr] (s2.east) -- (s3.west); \draw[arr] (s3.east) -- (s4.west);
+% ---- comparison
+\node[inp, text width=96mm, minimum height=9.5mm, anchor=east] (alt) at ({3*(\w+\g)-6},-35) {Four other options with the same demand: a provider of the same model, a shared service, commercial models and a campus licence};
+\node[res, text width=36mm, minimum height=9.5mm, anchor=west] (cmp) at ({3*(\w+\g)},-35) {\textbf{Cost per student}: \texteuro 4.67,\\against \texteuro 1.67 from a provider};
+\draw[arr] (s4.south) -- (cmp.north);
+\draw[arr] (alt.east) -- (cmp.west);
+\end{tikzpicture}
+\end{document}

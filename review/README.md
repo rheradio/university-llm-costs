@@ -11,13 +11,13 @@ Run from this folder, with Python 3 (no extra packages) and pdfLaTeX.
    (same DOI, same arXiv identifier, same title, or a preprint and its published version).
 4. `python review_prisma.py merged.json records.csv counts.json prisma.tex` applies the decisions
    (listed at the top of the script), counts each stage and writes the diagram;
-   `pdflatex prisma.tex` and copy `prisma.pdf` to `../manuscript/figures/Fig2.pdf`.
+   `pdflatex prisma.tex` and copy `prisma.pdf` to `../manuscript/figures/Fig3.pdf`.
 
 `records.csv` gives the stage reached by every record. It has no abstracts, because those of
 Scopus and Web of Science may not be shared. The raw OpenAlex and arXiv metadata are CC0.
 Status (17 December 2026): final. OpenAlex 492, arXiv 110, Scopus 199 and Web of Science 85 records
 (Core Collection); 886 in all, 633 after removing duplicates. `merged.json`, `records.csv`, `counts.json`,
-`prisma.tex` and Fig. 2 of the manuscript all come from these exports. A first Scopus run ignored the wildcards
+`prisma.tex` and Fig. 3 of the manuscript all come from these exports. A first Scopus run ignored the wildcards
 after a hyphen ("on-prem*", "self-host*"); the final run writes those forms out (see `../queries.txt`).
 Full texts: 36 reports were sought. Nine could not be downloaded; the authors obtained eight of them through
 their library, and one (Zell and Ragg 2026, University of Bonn) remains "not retrieved". Decisions are in `review_prisma.py`.

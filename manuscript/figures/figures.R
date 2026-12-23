@@ -26,20 +26,30 @@ save_figure <- function(name, plot, width, height) {
 
 panels <- function(a, b) function(x) ifelse(x == "a", paste0("a   ", a), paste0("b   ", b))
 
-# Fig. 1: use in each hour of a week --------------------------------------------------------------
+# Fig. 5: use in each hour of a week ----------------------------------------------------------------
+# a: the chat log has no dates (BurstGPT gives seconds from 0:00 of its first day, in local time); its first and last days are the
+#    quietest in both logs, so we label the week from Sunday to Saturday, as the caption says.
+# b: the research platform, hours from 9 December 2026, 18:00 UTC (a Wednesday); days are UTC days, with midnights 6 hours in.
+library(patchwork)
 week <- read.csv("week.csv")
-hours <- data.frame(hour = week$hour, stack(week[-1]))
-hours$panel <- ifelse(hours$ind == "chat", "a", "b")
-fig1 <- ggplot(hours, aes(hour, values)) +
-  geom_hline(yintercept = 1, linewidth = 0.4, linetype = "dashed") +
-  geom_line(colour = pblue, linewidth = 0.5) +
-  facet_wrap(~panel, ncol = 1, axes = "all_x",
-             labeller = as_labeller(panels("Chat service, questions per hour", "Research platform, tokens written per hour"))) +
-  scale_x_continuous(NULL, breaks = seq(12, 156, 24), labels = paste("Day", 1:7), minor_breaks = seq(0, 168, 24), expand = c(0, 0)) +
-  scale_y_continuous("Use divided by the mean of the week", limits = c(0, 3.3), breaks = 0:3, expand = c(0, 0)) +
-  theme(panel.grid.major.x = element_blank(), panel.grid.minor.x = element_line(), panel.spacing = unit(2, "mm"),
-        plot.margin = margin(2, 8, 2, 2))
-save_figure("Fig3.pdf", fig1, 117, 52)
+day_plot <- function(values, title, breaks, labels, midnights) {
+  ggplot(data.frame(hour = week$hour, value = values), aes(hour, value)) +
+    geom_hline(yintercept = 1, linewidth = 0.4, linetype = "dashed") +
+    geom_vline(xintercept = midnights, linewidth = 0.25, colour = "grey85") +
+    geom_line(colour = pblue, linewidth = 0.5) +
+    scale_x_continuous(NULL, breaks = breaks, labels = labels, limits = c(0, 168), expand = c(0, 0)) +
+    scale_y_continuous("Use divided by the mean of the week", limits = c(0, 3.3), breaks = 0:3, expand = c(0, 0)) +
+    labs(title = title) +
+    theme(panel.grid.major.x = element_blank(), panel.grid.minor.x = element_blank(),
+          plot.title = element_text(size = fs, hjust = 0, margin = margin(1, 0, 1, 0)), plot.title.position = "panel",
+          plot.margin = margin(1, 8, 1, 2))
+}
+days <- c("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+fig_a <- day_plot(week$chat, "a   Use by people, the rhythm assumed for teaching: questions per hour to a chat service", seq(12, 156, 24), days, seq(24, 144, 24))
+fig_b <- day_plot(week$research, "b   Use for research: tokens written per hour by a research platform",
+                  c(seq(18, 138, 24), 159), c(days[c(5:7, 1:3)], "Wednesday"), seq(6, 150, 24))
+fig1 <- fig_a / fig_b + plot_layout(axis_titles = "collect")
+save_figure("Fig5.pdf", fig1, 117, 52)
 
 # Fig. 2: cost per student by size of the university ----------------------------------------------
 cost <- read.csv("cost_by_size.csv")
@@ -61,13 +71,13 @@ fig2 <- ggplot(lines, aes(students, values, colour = ind, linewidth = ind)) +
   scale_linewidth_manual(values = c(own = 1, provider = 1, shared = 0.9, commercial = 0.6, licence = 0.6)) +
   coord_cartesian(clip = "off") +
   theme(legend.position = "none", plot.margin = margin(4, 74, 2, 2))
-save_figure("Fig4.pdf", fig2, 112, 62)
+save_figure("Fig6.pdf", fig2, 100, 62)
 
 # Fig. 3: use of own hardware and use needed to match a provider ----------------------------------
 read_use <- function(panel, file) cbind(panel, read.csv(file))
 use <- rbind(read_use("a", "use_medium.csv"), read_use("b", "use_large.csv"))
 use$use <- factor(use$use, c("coding", "textbook", "tutor", "course"),
-                  c("Coding agent", "Tutor with material", "Intensive tutor", "Course assistant"))
+                  c("Coding agent", "GenAI tutor with material", "Intensive GenAI tutor", "Course assistant"))
 groups <- c(students30000 = "30,000 students", students200000 = "200,000 students", needed = "Needed to match a provider")
 points <- data.frame(use[c("panel", "use")], stack(use[names(groups)]))
 points$group <- factor(groups[as.character(points$ind)], groups)
@@ -80,8 +90,8 @@ fig3 <- ggplot(points, aes(values, use)) +
   scale_size_manual(values = c(1.9, 2.4, 3.6)) +
   scale_x_continuous("Share of full speed in use over the year (%)", limits = c(0, 27.5), breaks = seq(0, 25, 5), expand = c(0.02, 0)) +
   ylab(NULL) +
-  theme(panel.grid.major.y = element_blank(), panel.spacing = unit(5, "mm"), legend.location = "plot")
-save_figure("Fig5.pdf", fig3, 117, 42)
+  theme(panel.grid.major.y = element_blank(), panel.spacing = unit(5, "mm"), legend.location = "plot", legend.position = "bottom")
+save_figure("Fig7.pdf", fig3, 165, 42)
 
 # Fig. 4: what changes the cost most --------------------------------------------------------------
 read_changes <- function(panel, file) {
@@ -94,10 +104,10 @@ changes$label <- reorder(paste(changes$panel, changes$label), changes$row)
 fig4 <- ggplot(changes, aes(y = label)) +
   geom_linerange(aes(xmin = pmin(middle, value), xmax = pmax(middle, value), colour = end), linewidth = 3.2) +
   geom_vline(aes(xintercept = middle), linewidth = 0.4) +
-  facet_wrap(~panel, ncol = 1, scales = "free", labeller = as_labeller(panels("Course assistant, 30,000 students, medium model", "Intensive tutor, 200,000 students, large model"))) +
+  facet_wrap(~panel, ncol = 1, scales = "free", labeller = as_labeller(panels("Course assistant, 30,000 students, medium model", "Intensive GenAI tutor, 200,000 students, large model"))) +
   scale_colour_manual(values = c(pblue, pred)) +
   scale_x_continuous("Euros per student and year", limits = c(0, NA), expand = expansion(c(0, 0.05))) +
   scale_y_discrete(NULL, labels = function(x) substring(x, 3)) +
   theme(panel.grid.major.y = element_blank(), panel.spacing = unit(3, "mm"), legend.location = "plot",
-        plot.margin = margin(2, 8, 2, 2))
-save_figure("Fig6.pdf", fig4, 115, 70)
+        legend.position = "bottom", plot.margin = margin(2, 8, 2, 2))
+save_figure("Fig8.pdf", fig4, 115, 70)

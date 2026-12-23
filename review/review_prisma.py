@@ -111,6 +111,7 @@ tex = r"""\documentclass[tikz,border=1pt]{standalone}
 \renewcommand{\familydefault}{\sfdefault}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \definecolor{pblue}{HTML}{4477AA}
+\definecolor{pred}{HTML}{EE6677}
 \begin{document}
 \begin{tikzpicture}[font=\fontsize{7.5}{8.6}\selectfont, node distance=2.5mm and 5mm,
   box/.style={draw=pblue, line width=0.6pt, align=left, inner sep=2.5pt, text width=#1},
@@ -131,7 +132,7 @@ tex = r"""\documentclass[tikz,border=1pt]{standalone}
 \node[box=40mm, below=of ot.south, anchor=north] (ota) {\textbf{Met the criteria} (n = OTHER)\\Only documents that met them\\were recorded};
 % included
 \path let \p1=(id.west), \p2=(ot.east) in node[box=\x2-\x1-2*2.5pt-0.6pt, minimum height=9mm, below=4mm of as.south west, anchor=north west] (inc) {\textbf{Included: SERVTOT services and COSTTOT cost studies, in REPTOT documents}\\From databases: SERVDB services (SREPDB reports) and COSTDB cost studies. From other methods: OTHSERV more services and the GWDG plan};
-\path let \p1=(id.west), \p2=(ot.east) in node[box=\x2-\x1-2*2.5pt-0.6pt, below=2.5mm of inc.south west, anchor=north west] (crit) {\textbf{Criteria.} Published from 2023. A service that gives students or staff of a university, a group of universities or a research network access to language models, is in use, says how its models run and gives a figure on hardware, cost or use; or a study that estimates what language models cost a university. Screening by one reviewer.};
+\path let \p1=(id.west), \p2=(ot.east) in node[box=\x2-\x1-2*2.5pt-0.6pt, below=2.5mm of inc.south west, anchor=north west, draw=pred] (crit) {\textbf{Inclusion criteria.} Published from 2023. A service that gives students or staff of a university, a group of universities or a research network access to language models, is in use, says how its models run and gives a figure on hardware, cost or use; or a study that estimates what language models cost a university.};
 \draw[arr] (id) -- (rm); \draw[arr] (id) -- (sc); \draw[arr] (sc) -- (exs); \draw[arr] (sc) -- (so);
 \draw[arr] (so) -- (nr); \draw[arr] (so) -- (as); \draw[arr] (as) -- (exf); \draw[arr] (as) -- (inc.north -| as);
 \draw[arr] (ot) -- (ota); \draw[arr] (ota.south) -- (inc.north -| ota.south);
