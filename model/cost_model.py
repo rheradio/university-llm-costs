@@ -198,7 +198,7 @@ def yearly_cost(option, v, use, students):
 
 
 def random_inputs(inputs, draws=4000, seed=1):
-    """Combinations of the inputs: those with a range take a random value, most often near the central one."""
+    """Other values of the uncertain inputs: each one is chosen at random within its range, most often near the central one."""
     rng = random.Random(seed)
     for _ in range(draws):
         yield {k: rng.triangular(lo, hi, mid) if hi > lo else mid for k, (lo, mid, hi) in inputs.items()}
@@ -211,7 +211,7 @@ def simulate(option, inputs, use, students):
 
 
 def share_cheaper(own, other, inputs, use, students):
-    """Share of those combinations in which `own` costs no more than `other`."""
+    """Share of the calculations with those values in which `own` costs no more than `other`."""
     cases = [yearly_cost(own, v, use, students) <= yearly_cost(other, v, use, students) for v in random_inputs(inputs)]
     return sum(cases) / len(cases)
 
